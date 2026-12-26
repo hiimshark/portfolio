@@ -141,16 +141,185 @@
     .wave-playing span:nth-child(2) { animation: soundwave 1s ease-in-out infinite 0.35s; }
     .wave-playing span:nth-child(3) { animation: soundwave 1s ease-in-out infinite 0.2s; }
     .wave-playing span:nth-child(4) { animation: soundwave 1s ease-in-out infinite 0.45s; }
+
+    /* iPhone 16 Pro Max Titanium Video Frame */
+    .iphone-chassis {
+      position: relative;
+      padding: 11px;
+      border-radius: 48px;
+      background: linear-gradient(145deg, #3c3a37 0%, #1c1b1a 32%, #2c2a28 65%, #121213 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+        inset 0 1px 4px rgba(255, 255, 255, 0.14),
+        0 0 0 1.5px #8e8982,
+        0 0 0 3px #1e1d1c,
+        0 34px 70px -18px rgba(15, 23, 42, 0.38),
+        0 14px 28px -12px rgba(15, 23, 42, 0.22);
+    }
+    .iphone-chassis::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 96px;
+      width: 3px;
+      height: 28px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #9f9a92, #4d4b47, #8a857e);
+      box-shadow: 0 44px 0 #706c66, 0 88px 0 #706c66;
+    }
+    .iphone-chassis::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 138px;
+      width: 3px;
+      height: 62px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #9f9a92, #4d4b47, #8a857e);
+    }
+    .iphone-screen {
+      position: relative;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #09090b;
+      aspect-ratio: 9 / 16;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #000000;
+      z-index: 25;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+      pointer-events: none;
+    }
+    .dynamic-island-lens {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #2b3c6b 0%, #0b1021 55%, #000 100%);
+      box-shadow: inset 0 0 2px rgba(120, 170, 255, 0.45);
+    }
+    .iphone-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 22%, transparent 45%);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .spotlight-aura {
+      position: absolute;
+      inset: 8%;
+      border-radius: 9999px;
+      filter: blur(56px);
+      opacity: 0.28;
+      transition: background 500ms ease, opacity 500ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes playPulse {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .play-pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      animation: playPulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+    .video-thumb-shell {
+      position: relative;
+      padding: 6px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #3c3a37 0%, #171719 50%, #2a2826 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        0 0 0 1px rgba(0, 0, 0, 0.18),
+        0 14px 28px -12px rgba(15, 23, 42, 0.28);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease;
+    }
+    .video-thumb-card:hover .video-thumb-shell {
+      transform: translateY(-6px);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+        0 0 0 2px var(--card-accent, #0071E3),
+        0 24px 40px -14px rgba(15, 23, 42, 0.36);
+    }
+    .video-thumb-card.is-active .video-thumb-shell {
+      transform: translateY(-6px);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+        0 0 0 2.5px var(--card-accent, #0071E3),
+        0 24px 44px -12px rgba(15, 23, 42, 0.38);
+    }
+    .video-thumb-screen {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: #09090b;
+    }
+    .video-scrub {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.3);
+      outline: none;
+      cursor: pointer;
+    }
+    .video-scrub::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+    .video-scrub::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+    .lightbox-chassis {
+      position: relative;
+      padding: 10px;
+      border-radius: 46px;
+      background: linear-gradient(145deg, #43403c 0%, #1b1a19 40%, #2c2a28 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+        0 0 0 1.5px rgba(176, 170, 162, 0.65),
+        0 40px 90px rgba(0, 0, 0, 0.65);
+    }
   </style>
 </head>
 <body class="apple-ambient font-sans antialiased selection:bg-[#0071E3] selection:text-white min-h-screen relative overflow-x-hidden">
 
   <!-- FLOATING APPLE CAPSULE NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3.5 pb-2 transition-all">
-    <div class="max-w-5xl mx-auto bg-white/85 backdrop-blur-xl border border-black/[0.06] rounded-full px-4 sm:px-6 h-13 sm:h-14 flex items-center justify-between shadow-apple-nav">
+    <div class="max-w-6xl mx-auto bg-white/85 backdrop-blur-xl border border-black/[0.06] rounded-full px-3 sm:px-5 h-13 sm:h-14 flex items-center justify-between gap-2 shadow-apple-nav">
       
       <!-- Brand Logo / Monogram -->
-      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+      <a href="#hero" class="flex items-center gap-2 group shrink-0">
         <div class="w-8 h-8 rounded-full bg-[#1D1D1F] text-white font-mono font-bold text-xs flex items-center justify-center shadow-sm group-hover:bg-[#0071E3] transition-colors">
           HV
         </div>
@@ -159,59 +328,63 @@
             Lê Hoàng Vũ
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#34C759] animate-pulse"></span>
           </span>
-          <span class="text-[9px] text-[#86868B] font-mono tracking-wider -mt-0.5 whitespace-nowrap">DIGITAL MARKETING & CONTENT</span>
+          <span class="text-[9px] text-[#86868B] font-mono tracking-wider -mt-0.5 whitespace-nowrap">DIGITAL MARKETING &amp; CONTENT</span>
         </div>
       </a>
 
       <!-- Desktop Links (Apple Minimal Style) -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs font-medium text-[#1D1D1F]">
-        <a href="#about" class="px-2.5 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+      <nav class="hidden lg:flex items-center gap-0.5 text-[11.5px] font-medium text-[#1D1D1F]">
+        <a href="#about" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
           <span class="text-[10px] font-mono text-[#0071E3] font-bold">01.</span>
           <span>Định hướng</span>
         </a>
-        <a href="#experience" class="px-2.5 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+        <a href="#experience" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
           <span class="text-[10px] font-mono text-[#10B981] font-bold">02.</span>
           <span>Kinh nghiệm</span>
         </a>
-        <a href="#ads-cockpit" class="px-2.5 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+        <a href="#ads-cockpit" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
           <span class="text-[10px] font-mono text-[#5856D6] font-bold">03.</span>
           <span>Số liệu Ads</span>
         </a>
-        <a href="#projects" class="px-2.5 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
-          <span class="text-[10px] font-mono text-[#FF9500] font-bold">04.</span>
+        <a href="#video-ads" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+          <span class="text-[10px] font-mono text-[#FF2D55] font-bold">04.</span>
+          <span>Video Ads</span>
+        </a>
+        <a href="#projects" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+          <span class="text-[10px] font-mono text-[#FF9500] font-bold">05.</span>
           <span>Dự án Web</span>
         </a>
-        <a href="#skills" class="px-2.5 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
-          <span class="text-[10px] font-mono text-[#06B6D4] font-bold">05.</span>
+        <a href="#skills" class="px-2 py-1.5 rounded-full hover:bg-black/[0.05] transition-colors whitespace-nowrap flex items-center gap-1">
+          <span class="text-[10px] font-mono text-[#06B6D4] font-bold">06.</span>
           <span>Kỹ năng</span>
         </a>
       </nav>
 
       <!-- Right CTAs -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openCvModal()" class="apple-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0071E3]/10 hover:bg-[#0071E3] text-[#0071E3] hover:text-white font-semibold text-xs border border-[#0071E3]/20 shadow-sm whitespace-nowrap transition-colors">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openCvModal()" class="apple-btn hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0071E3]/10 hover:bg-[#0071E3] text-[#0071E3] hover:text-white font-semibold text-xs border border-[#0071E3]/20 shadow-sm whitespace-nowrap transition-colors">
           <i data-lucide="eye" class="w-3.5 h-3.5"></i>
           <span>Xem CV</span>
         </button>
-        <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" onclick="logCustomPixelEvent('Download_CV', { source: 'nav_header' })" class="apple-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-[#1D1D1F] font-medium text-xs border border-black/[0.08] shadow-sm whitespace-nowrap transition-colors">
+        <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" onclick="logCustomPixelEvent('Download_CV', { source: 'nav_header' })" class="apple-btn hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-[#1D1D1F] font-medium text-xs border border-black/[0.08] shadow-sm whitespace-nowrap transition-colors">
           <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#0071E3]"></i>
           <span>Tải PDF</span>
         </a>
 
-        <a href="#contact" class="apple-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white font-medium text-xs shadow-sm whitespace-nowrap transition-colors">
-          <span>Hợp tác ngay</span>
+        <a href="#contact" class="apple-btn hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white font-medium text-xs shadow-sm whitespace-nowrap transition-colors">
+          <span>Hợp tác</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
 
         <!-- Mobile Drawer Toggle -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full bg-white border border-black/[0.06] hover:bg-slate-100 text-[#1D1D1F] transition-colors" aria-label="Mở menu">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full bg-white border border-black/[0.06] hover:bg-slate-100 text-[#1D1D1F] transition-colors" aria-label="Mở menu">
           <i id="mobile-menu-icon" data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu-drawer" class="hidden md:hidden max-w-5xl mx-auto mt-2 bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-2xl p-4 space-y-1.5 shadow-xl">
+    <div id="mobile-menu-drawer" class="hidden lg:hidden max-w-6xl mx-auto mt-2 bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-2xl p-4 space-y-1.5 shadow-xl">
       <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
         <span class="font-semibold">01. Định hướng công việc & Hồ sơ</span>
         <span class="text-[10px] font-mono text-[#0071E3] font-bold">Mục 01</span>
@@ -224,21 +397,25 @@
         <span class="font-semibold">03. Báo cáo hiệu quả Meta Ads</span>
         <span class="text-[10px] font-mono text-[#5856D6] font-bold">Mục 03</span>
       </a>
+      <a href="#video-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
+        <span class="font-semibold">04. Video quảng cáo ngắn (TikTok/Reels)</span>
+        <span class="text-[10px] font-mono text-[#FF2D55] font-bold">Mục 04</span>
+      </a>
       <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
-        <span class="font-semibold">04. Dự án Web & Tối ưu chuyển đổi</span>
-        <span class="text-[10px] font-mono text-[#FF9500] font-bold">Mục 04</span>
+        <span class="font-semibold">05. Dự án Web & Tối ưu chuyển đổi</span>
+        <span class="text-[10px] font-mono text-[#FF9500] font-bold">Mục 05</span>
       </a>
       <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
-        <span class="font-semibold">05. Bản đồ kỹ năng & Công cụ</span>
-        <span class="text-[10px] font-mono text-[#06B6D4] font-bold">Mục 05</span>
+        <span class="font-semibold">06. Bản đồ kỹ năng & Công cụ</span>
+        <span class="text-[10px] font-mono text-[#06B6D4] font-bold">Mục 06</span>
       </a>
       <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
-        <span class="font-semibold">06. Mô phỏng CRO Calculator</span>
-        <span class="text-[10px] font-mono text-[#10B981] font-bold">Mục 06</span>
+        <span class="font-semibold">07. Mô phỏng CRO Calculator</span>
+        <span class="text-[10px] font-mono text-[#10B981] font-bold">Mục 07</span>
       </a>
       <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-xs text-[#1D1D1F] hover:bg-slate-100 flex items-center justify-between">
-        <span class="font-semibold">07. Thông tin liên hệ & Hợp tác</span>
-        <span class="text-[10px] font-mono text-[#1D1D1F] font-bold">Mục 07</span>
+        <span class="font-semibold">08. Thông tin liên hệ & Hợp tác</span>
+        <span class="text-[10px] font-mono text-[#1D1D1F] font-bold">Mục 08</span>
       </a>
       <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" onclick="toggleMobileMenu(); logCustomPixelEvent('Download_CV', { source: 'mobile_drawer' })" class="block px-3 py-2 rounded-xl text-xs text-[#0071E3] bg-[#0071E3]/10 hover:bg-[#0071E3]/20 font-bold flex items-center justify-between">
         <span>Tải CV PDF (Lê Hoàng Vũ)</span>
@@ -947,6 +1124,257 @@
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- 4. SHORT-FORM VIDEO ADS SHOWCASE (TITANIUM IPHONE STUDIO) -->
+    <section id="video-ads" class="scroll-mt-28">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF2D55]/10 border border-[#FF2D55]/20 text-[10px] font-mono font-bold text-[#FF2D55] uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#FF2D55] animate-pulse"></span>
+            <span>Mục 04 • Video Studio 9:16</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight">Video Quảng Cáo Ngắn Thực Chiến</h2>
+          <p class="text-[#86868B] text-xs sm:text-sm mt-1 max-w-2xl">
+            5 video quảng cáo đa ngành hàng trên TikTok &amp; Reels được lưu trực tiếp trên portfolio. Bấm chọn từng khung máy để xem ngay và trải nghiệm chế độ toàn màn hình.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openVideoLightbox(currentVideoIndex)" class="apple-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-xs font-semibold shadow-sm cursor-pointer">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span>Chế độ rạp chiếu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="video-filter-bar" class="flex flex-wrap items-center gap-2 mb-6">
+        <button data-filter="all" onclick="filterVideos('all')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white border border-[#1D1D1F] shadow-sm cursor-pointer">
+          Tất cả (5)
+        </button>
+        <button data-filter="quanao" onclick="filterVideos('quanao')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#FF2D55]/40 cursor-pointer">
+          Quần áo
+        </button>
+        <button data-filter="anvat" onclick="filterVideos('anvat')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#FF9500]/40 cursor-pointer">
+          Ăn vặt
+        </button>
+        <button data-filter="mypham" onclick="filterVideos('mypham')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#34C759]/40 cursor-pointer">
+          Mỹ phẩm
+        </button>
+        <button data-filter="giadung" onclick="filterVideos('giadung')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0EA5E9]/40 cursor-pointer">
+          Gia dụng
+        </button>
+        <button data-filter="vanphongpham" onclick="filterVideos('vanphongpham')" class="video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#5856D6]/40 cursor-pointer">
+          Văn phòng phẩm
+        </button>
+      </div>
+
+      <!-- SPOTLIGHT THEATER STAGE (IPHONE 16 PRO MAX TITANIUM + CREATIVE BREAKDOWN) -->
+      <div id="video-spotlight-card" class="apple-card rounded-[32px] p-6 sm:p-8 lg:p-10 relative overflow-hidden border border-black/[0.06] mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+
+          <!-- LEFT: TITANIUM IPHONE FRAME PLAYER -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center relative py-2">
+            <!-- Dynamic Ambient Industry Glow -->
+            <div id="spotlight-aura" class="spotlight-aura" style="background: #FF2D55;"></div>
+
+            <!-- iPhone 16 Pro Max Natural Titanium Frame -->
+            <div class="iphone-chassis w-[268px] sm:w-[292px] z-10">
+              <div class="iphone-screen group">
+                <!-- Dynamic Island -->
+                <div class="dynamic-island">
+                  <div class="dynamic-island-lens"></div>
+                </div>
+                <!-- Subtle iOS Status Bar -->
+                <div class="absolute top-2.5 inset-x-5 z-20 flex items-center justify-between text-[9px] font-semibold text-white/90 pointer-events-none drop-shadow">
+                  <span>9:41</span>
+                  <div class="flex items-center gap-1">
+                    <span class="inline-flex items-end gap-[1px] h-2">
+                      <span class="w-[2px] h-1 bg-white rounded-full"></span>
+                      <span class="w-[2px] h-1.5 bg-white rounded-full"></span>
+                      <span class="w-[2px] h-2 bg-white rounded-full"></span>
+                    </span>
+                    <span class="w-4 h-2 rounded-[2px] border border-white/80 inline-flex items-center p-[1px]">
+                      <span class="w-2.5 h-full bg-white rounded-[1px]"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Glass Specular Sheen -->
+                <div class="iphone-sheen"></div>
+
+                <!-- Main HTML5 Video Element -->
+                <video
+                  id="spotlight-video"
+                  src="videos/quanao.mp4"
+                  poster="videos/quanao_poster.jpg"
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover cursor-pointer"
+                  onclick="toggleSpotlightPlay()">
+                </video>
+
+                <!-- Center Frosted Play Button Overlay (shown when paused) -->
+                <button
+                  id="spotlight-center-play"
+                  onclick="toggleSpotlightPlay()"
+                  aria-label="Phát video"
+                  class="absolute inset-0 z-20 flex items-center justify-center bg-black/15 transition-opacity duration-300 cursor-pointer">
+                  <span class="play-pulse-ring relative w-16 h-16 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center shadow-xl hover:scale-105 transition-transform">
+                    <i data-lucide="play" class="w-7 h-7 text-white fill-white ml-1"></i>
+                  </span>
+                </button>
+
+                <!-- Top Industry Tag inside Screen (subtle) -->
+                <div class="absolute top-10 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
+                  <span id="spotlight-screen-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white backdrop-blur-md bg-black/45 border border-white/20">
+                    Quần áo
+                  </span>
+                  <span id="spotlight-screen-dur" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-white backdrop-blur-md bg-black/45 border border-white/20">
+                    0:44
+                  </span>
+                </div>
+
+                <!-- Bottom Frosted Player Control Bar -->
+                <div class="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-8 pb-5 px-3.5 flex flex-col gap-2">
+                  <input
+                    id="spotlight-scrub"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    class="video-scrub"
+                    aria-label="Tua video"
+                    oninput="scrubSpotlight(this.value)">
+                  <div class="flex items-center justify-between text-white">
+                    <div class="flex items-center gap-2">
+                      <button onclick="toggleSpotlightPlay()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition-colors cursor-pointer" aria-label="Phát hoặc tạm dừng">
+                        <i id="spotlight-ctrl-play" data-lucide="play" class="w-3.5 h-3.5 fill-white ml-0.5"></i>
+                        <i id="spotlight-ctrl-pause" data-lucide="pause" class="w-3.5 h-3.5 fill-white hidden"></i>
+                      </button>
+                      <span id="spotlight-timer" class="text-[10px] font-mono text-white/90">0:00 / 0:44</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="toggleSpotlightMute()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition-colors cursor-pointer" aria-label="Tắt hoặc bật tiếng">
+                        <i id="spotlight-mute-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="openVideoLightbox(currentVideoIndex)" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition-colors cursor-pointer" aria-label="Phóng to toàn màn hình">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- iPhone Home Bar -->
+                <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full bg-white/75 z-30 pointer-events-none"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: CREATIVE BREAKDOWN PANEL -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+            <!-- Meta Badges Row -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="sv-category-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm" style="background: #FF2D55;">
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                <span>Quần áo</span>
+              </span>
+              <span class="px-3 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[11px] font-mono font-semibold text-[#1D1D1F]">
+                9:16 • TikTok / Reels
+              </span>
+              <span id="sv-duration-pill" class="px-3 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[11px] font-mono font-semibold text-[#6E6E73]">
+                Thời lượng: 0:44
+              </span>
+              <span id="sv-index-badge" class="ml-auto px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[11px] font-mono font-bold text-[#86868B]">
+                01 / 05
+              </span>
+            </div>
+
+            <!-- Title & Channel -->
+            <div class="space-y-2">
+              <h3 id="sv-title" class="text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight leading-tight">
+                Túi Mù Si Thời Trang
+              </h3>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[#6E6E73]">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.05] font-medium text-[#1D1D1F]">
+                  <i data-lucide="at-sign" class="w-3 h-3 text-[#0071E3]"></i>
+                  <span id="sv-handle">ti.m.x8</span>
+                </span>
+                <span id="sv-brand" class="font-semibold text-[#6E6E73]">XúTúiMè</span>
+              </div>
+              <p id="sv-desc" class="text-sm text-[#6E6E73] leading-relaxed pt-1">
+                Video quảng cáo sản phẩm túi mù si thời trang theo concept unboxing tạo sự tò mò ngay từ những giây đầu, giữ nhịp kể tự nhiên và dẫn dắt người xem tới hành động mua hàng.
+              </p>
+            </div>
+
+            <!-- 3-Column Spec Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.04]">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-[#86868B] block">Góc tiếp cận</span>
+                <span id="sv-angle" class="text-xs font-bold text-[#1D1D1F] mt-1 block">Unboxing gây tò mò</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.04]">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-[#86868B] block">Định dạng</span>
+                <span id="sv-format" class="text-xs font-bold text-[#1D1D1F] mt-1 block">TikTok &amp; Reels • 9:16</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.04]">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-[#86868B] block">Sản xuất</span>
+                <span id="sv-role" class="text-xs font-bold text-[#1D1D1F] mt-1 block">Kịch bản, Quay &amp; Dựng</span>
+              </div>
+            </div>
+
+            <!-- Hashtags -->
+            <div id="sv-tags" class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#6E6E73]">
+              <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.04]">#xutuime</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.04]">#xetuimu</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.04]">#tuimu</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.04]">#thoitrang</span>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button id="sv-play-cta" onclick="toggleSpotlightPlay()" class="apple-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
+                <i id="sv-cta-icon" data-lucide="play" class="w-4 h-4 fill-white"></i>
+                <span id="sv-cta-label">Phát Video Ngay</span>
+              </button>
+              <button onclick="openVideoLightbox(currentVideoIndex)" class="apple-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#1D1D1F] border border-black/[0.1] text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
+                <i data-lucide="expand" class="w-4 h-4 text-[#0071E3]"></i>
+                <span>Toàn Màn Hình</span>
+              </button>
+              <a id="sv-tiktok-link" href="https://www.tiktok.com/@ti.m.x8/video/7708604095262739732" target="_blank" rel="noopener noreferrer" class="apple-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-slate-200 text-[#1D1D1F] text-xs sm:text-sm font-semibold transition-colors">
+                <span>Mở TikTok</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+            <!-- Prev / Next Rail Switcher -->
+            <div class="flex items-center justify-between pt-4 border-t border-black/[0.06]">
+              <button onclick="stepVideo(-1)" class="apple-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-slate-200 text-[#1D1D1F] text-xs font-semibold cursor-pointer">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span>Video trước</span>
+              </button>
+              <div id="sv-dots" class="flex items-center gap-1.5">
+                <span class="w-5 h-1.5 rounded-full bg-[#1D1D1F] transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-black/15 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-black/15 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-black/15 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-black/15 transition-all"></span>
+              </div>
+              <button onclick="stepVideo(1)" class="apple-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-slate-200 text-[#1D1D1F] text-xs font-semibold cursor-pointer">
+                <span>Video tiếp</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-CARD TITANIUM FILMSTRIP GALLERY -->
+      <div id="video-filmstrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Populated cleanly by JS from VIDEO_ADS_DATA -->
       </div>
     </section>
 
@@ -1754,6 +2182,68 @@
     </div>
   </div>
 
+  <!-- CINEMA VIDEO LIGHTBOX MODAL -->
+  <div id="video-lightbox" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl hidden flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeVideoLightbox()">
+    <!-- Close Button -->
+    <button onclick="closeVideoLightbox()" aria-label="Đóng rạp chiếu" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Prev / Next Floating Controls -->
+    <button onclick="stepLightboxVideo(-1)" aria-label="Video trước" class="hidden sm:flex fixed left-5 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white items-center justify-center backdrop-blur-md transition-colors cursor-pointer">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button onclick="stepLightboxVideo(1)" aria-label="Video tiếp theo" class="hidden sm:flex fixed right-5 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white items-center justify-center backdrop-blur-md transition-colors cursor-pointer">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+
+    <div class="flex flex-col items-center gap-4 max-h-full w-full max-w-md">
+      <!-- Dark Titanium Frame -->
+      <div class="lightbox-chassis h-[72vh] sm:h-[78vh] max-h-[760px] aspect-[9/16] max-w-full flex">
+        <div class="relative w-full h-full rounded-[36px] overflow-hidden bg-black">
+          <div class="dynamic-island" style="top: 8px; width: 74px; height: 20px;">
+            <div class="dynamic-island-lens"></div>
+          </div>
+          <video
+            id="lightbox-video"
+            playsinline
+            controls
+            preload="metadata"
+            class="w-full h-full object-cover">
+          </video>
+        </div>
+      </div>
+
+      <!-- Lightbox Meta Strip -->
+      <div class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="lb-category" class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: #FF2D55;">Quần áo</span>
+            <span id="lb-title" class="text-xs sm:text-sm font-bold truncate">Túi Mù Si Thời Trang</span>
+          </div>
+          <span id="lb-handle" class="text-[11px] font-mono text-white/70 block truncate">@ti.m.x8 • XúTúiMè</span>
+        </div>
+        <a id="lb-tiktok" href="https://www.tiktok.com/@ti.m.x8/video/7708604095262739732" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] hover:bg-[#0071E3] hover:text-white text-[11px] font-bold transition-colors">
+          <span>TikTok</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Prev/Next -->
+      <div class="flex sm:hidden items-center gap-3">
+        <button onclick="stepLightboxVideo(-1)" class="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold flex items-center gap-1 border border-white/20">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Trước</span>
+        </button>
+        <span id="lb-counter-mobile" class="text-xs font-mono text-white/75">01 / 05</span>
+        <button onclick="stepLightboxVideo(1)" class="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold flex items-center gap-1 border border-white/20">
+          <span>Tiếp</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT LOGIC (100% PRESERVED & SMOOTH) -->
   <script>
     lucide.createIcons();
@@ -1780,9 +2270,16 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('video-lightbox');
+      const lbOpen = lb && !lb.classList.contains('hidden');
       if (e.key === 'Escape') {
         closeCvModal();
         if (typeof closeDemoModal === 'function') closeDemoModal();
+        if (lbOpen && typeof closeVideoLightbox === 'function') closeVideoLightbox();
+      } else if (lbOpen && e.key === 'ArrowLeft') {
+        stepLightboxVideo(-1);
+      } else if (lbOpen && e.key === 'ArrowRight') {
+        stepLightboxVideo(1);
       }
     });
 
@@ -1854,6 +2351,7 @@
         <div class="text-slate-300 text-[10px] truncate">${payloadStr}</div>
       `;
 
+      if (!debuggerLogContainer) return;
       debuggerLogContainer.prepend(logRow);
       if (debuggerLogContainer.children.length > 12) {
         debuggerLogContainer.removeChild(debuggerLogContainer.lastChild);
@@ -1978,6 +2476,398 @@
         soundwaves?.classList.remove('opacity-100');
       }
     }
+
+    // 6. SHORT-FORM VIDEO ADS SHOWCASE CONTROLLER
+    const VIDEO_ADS_DATA = [
+      {
+        id: 'quanao',
+        category: 'Quần áo',
+        title: 'Túi Mù Si Thời Trang',
+        shortTitle: 'Túi mù si thời trang',
+        handle: 'ti.m.x8',
+        brand: 'XúTúiMè',
+        duration: 44,
+        durationLabel: '0:44',
+        src: 'videos/quanao.mp4',
+        poster: 'videos/quanao_poster.jpg',
+        tiktokUrl: 'https://www.tiktok.com/@ti.m.x8/video/7708604095262739732',
+        accent: '#FF2D55',
+        angle: 'Unboxing gây tò mò',
+        format: 'TikTok & Reels • 9:16',
+        role: 'Kịch bản, Quay & Dựng',
+        desc: 'Video quảng cáo sản phẩm túi mù si thời trang theo concept mở hộp trực tiếp, kích thích sự tò mò ngay từ những giây đầu, giữ nhịp kể tự nhiên và dẫn dắt người xem tới hành động mua hàng.',
+        tags: ['#xutuime', '#xetuimu', '#tuimu', '#thoitrang', '#shopxuhuong']
+      },
+      {
+        id: 'anvat',
+        category: 'Ăn vặt',
+        title: 'Kẹo C Hoa Quả Pandu 8 Vị',
+        shortTitle: 'Kẹo C hoa quả Pandu',
+        handle: 'hongmat.taphoaanvat',
+        brand: 'Hồng Mật',
+        duration: 44,
+        durationLabel: '0:44',
+        src: 'videos/anvat.mp4',
+        poster: 'videos/anvat_poster.jpg',
+        tiktokUrl: 'https://www.tiktok.com/@hongmat.taphoaanvat/video/7661185010879204629',
+        accent: '#FF9500',
+        angle: 'Giải quyết cơn buồn ngủ',
+        format: 'TikTok & Reels • 9:16',
+        role: 'Kịch bản, Quay & Dựng',
+        desc: 'Giới thiệu kẹo C hoa quả Pandu với 8 vị trái cây đa dạng, mở đầu bằng tình huống thực tế “đập tan cơn buồn ngủ” giúp tăng khả năng đồng cảm và giữ chân nhóm khách hàng trẻ, học sinh và dân văn phòng.',
+        tags: ['#HongMat', '#Pandu', '#anvat', '#keochoaqua', '#shopxuhuong']
+      },
+      {
+        id: 'mypham',
+        category: 'Mỹ phẩm',
+        title: 'Gel Dưỡng Ẩm Lô Hội Thảo Dược',
+        shortTitle: 'Gel dưỡng ẩm lô hội',
+        handle: 'min.collection25',
+        brand: 'Uli Artisans Vietnam • Grenobil',
+        duration: 47,
+        durationLabel: '0:47',
+        src: 'videos/mypham.mp4',
+        poster: 'videos/mypham_poster.jpg',
+        tiktokUrl: 'https://www.tiktok.com/@min.collection25/video/7665206270814653714',
+        accent: '#34C759',
+        angle: 'Tư vấn công dụng & cấp ẩm',
+        format: 'TikTok & Reels • 9:16',
+        role: 'Kịch bản, Quay & Dựng',
+        desc: 'Video giới thiệu gel dưỡng ẩm chiết xuất lô hội thảo dược từ Grenobil, trình bày rõ ràng lợi ích cấp ẩm và cách dùng hằng ngày trên nền bối cảnh sạch sẽ, tạo độ tin cậy cao cho sản phẩm chăm sóc da.',
+        tags: ['#mincollection', '#grenobil', '#gelduongam', '#lohoi', '#chamsocda']
+      },
+      {
+        id: 'giadung',
+        category: 'Gia dụng',
+        title: 'Miếng Rửa Chén Xơ Mướp Thiên Nhiên',
+        shortTitle: 'Rửa chén xơ mướp',
+        handle: 'vinamuop2',
+        brand: 'Vina Mướp',
+        duration: 51,
+        durationLabel: '0:51',
+        src: 'videos/giadung.mp4',
+        poster: 'videos/giadung_poster.jpg',
+        tiktokUrl: 'https://www.tiktok.com/@vinamuop2/video/7696011937485704466',
+        accent: '#0EA5E9',
+        angle: 'Sản phẩm xanh, thân thiện',
+        format: 'TikTok & Reels • 9:16',
+        role: 'Kịch bản, Quay & Dựng',
+        desc: 'Đưa sản phẩm gia dụng từ thiên nhiên của Vina Mướp đến gần người tiêu dùng thông qua góc quay cận cảnh chất liệu xơ mướp thực tế, nhấn mạnh ưu điểm bền sạch và thân thiện với môi trường.',
+        tags: ['#vinamuop', '#xomuop', '#thanthienmoitruong', '#miengruachenxomuop']
+      },
+      {
+        id: 'vanphongpham',
+        category: 'Văn phòng phẩm',
+        title: 'Túi Xoài Màu PE Dày Dặn PLG',
+        shortTitle: 'Túi xoài màu PE PLG',
+        handle: 'baobi872',
+        brand: 'Sỉ bao bì - PLG',
+        duration: 49,
+        durationLabel: '0:49',
+        src: 'videos/vanphongpham.mp4',
+        poster: 'videos/vanphongpham_poster.jpg',
+        tiktokUrl: 'https://www.tiktok.com/@baobi872/video/7698227113442151698',
+        accent: '#5856D6',
+        angle: 'Chứng minh độ bền trực quan',
+        format: 'TikTok & Reels • 9:16',
+        role: 'Kịch bản, Quay & Dựng',
+        desc: 'Video giới thiệu dòng túi xoài màu PE phục vụ đóng gói và văn phòng phẩm, tập trung thể hiện trực quan độ dày dặn, chắc chắn và khả năng chịu lực khi đựng đồ nặng để thuyết phục khách mua sỉ và lẻ.',
+        tags: ['#sibaobiPLG', '#sanxuatbaobi', '#baobidonggoi', '#tuixoaimau']
+      }
+    ];
+
+    let currentVideoIndex = 0;
+    let activeVideoFilter = 'all';
+    const spotlightVideo = document.getElementById('spotlight-video');
+    const lightboxVideo = document.getElementById('lightbox-video');
+
+    function fmtVideoTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function pauseAmbientForVideo() {
+      if (lofiAudio && !lofiAudio.paused) {
+        lofiAudio.pause();
+        isLofiPlaying = false;
+        updateLofiUI(false);
+      }
+    }
+
+    function renderVideoFilmstrip() {
+      const container = document.getElementById('video-filmstrip');
+      if (!container) return;
+      const list = activeVideoFilter === 'all'
+        ? VIDEO_ADS_DATA.map((v, i) => ({ v, i }))
+        : VIDEO_ADS_DATA.map((v, i) => ({ v, i })).filter(({ v }) => v.id === activeVideoFilter);
+
+      container.className = list.length === 1
+        ? 'grid grid-cols-1 max-w-[240px] mx-auto gap-4'
+        : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4';
+
+      container.innerHTML = list.map(({ v, i }) => {
+        const isActive = i === currentVideoIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectVideo(${i}, true)"
+            style="--card-accent: ${v.accent};"
+            class="video-thumb-card group text-left cursor-pointer focus:outline-none ${isActive ? 'is-active' : ''}">
+            <div class="video-thumb-shell">
+              <div class="video-thumb-screen">
+                <!-- Mini Dynamic Island -->
+                <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-2.5 rounded-full bg-black z-20 pointer-events-none"></div>
+                <img src="${v.poster}" alt="${v.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25 pointer-events-none"></div>
+
+                <!-- Top Row: Duration Only (keeps cover titles unobstructed) -->
+                <div class="absolute top-2.5 right-2 z-20 flex items-center">
+                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold text-white bg-black/55 backdrop-blur">${v.durationLabel}</span>
+                </div>
+
+                <!-- Hover Center Play -->
+                <div class="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                  <span class="w-11 h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center shadow-lg">
+                    <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
+                  </span>
+                </div>
+
+                <!-- Bottom Info -->
+                <div class="absolute inset-x-0 bottom-0 z-20 p-2.5">
+                  <div class="flex items-center gap-1 mb-1">
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold text-white" style="background: ${v.accent};">${v.category}</span>
+                    ${isActive
+                      ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold text-white bg-black/50 backdrop-blur border border-white/25"><span class="w-1 h-1 rounded-full bg-[#34C759] animate-pulse"></span>Đang xem</span>`
+                      : ''
+                    }
+                  </div>
+                  <div class="text-[11px] font-bold text-white leading-snug line-clamp-2">${v.shortTitle}</div>
+                  <div class="text-[9.5px] font-mono text-white/75 truncate mt-0.5">@${v.handle}</div>
+                </div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateSpotlightPlayUI(playing) {
+      const centerBtn = document.getElementById('spotlight-center-play');
+      const ctrlPlay = document.getElementById('spotlight-ctrl-play');
+      const ctrlPause = document.getElementById('spotlight-ctrl-pause');
+      const ctaLabel = document.getElementById('sv-cta-label');
+      const ctaIcon = document.getElementById('sv-cta-icon');
+
+      if (playing) {
+        centerBtn?.classList.add('opacity-0', 'pointer-events-none');
+        ctrlPlay?.classList.add('hidden');
+        ctrlPause?.classList.remove('hidden');
+        if (ctaLabel) ctaLabel.textContent = 'Tạm Dừng Video';
+        if (ctaIcon) {
+          ctaIcon.setAttribute('data-lucide', 'pause');
+          lucide.createIcons();
+        }
+      } else {
+        centerBtn?.classList.remove('opacity-0', 'pointer-events-none');
+        ctrlPlay?.classList.remove('hidden');
+        ctrlPause?.classList.add('hidden');
+        if (ctaLabel) ctaLabel.textContent = 'Phát Video Ngay';
+        if (ctaIcon) {
+          ctaIcon.setAttribute('data-lucide', 'play');
+          lucide.createIcons();
+        }
+      }
+    }
+
+    function syncSpotlightMeta(idx) {
+      const v = VIDEO_ADS_DATA[idx];
+      if (!v) return;
+
+      document.getElementById('spotlight-aura').style.background = v.accent;
+      document.getElementById('spotlight-screen-badge').textContent = v.category;
+      document.getElementById('spotlight-screen-dur').textContent = v.durationLabel;
+      document.getElementById('spotlight-timer').textContent = `0:00 / ${v.durationLabel}`;
+      document.getElementById('spotlight-scrub').value = 0;
+
+      const catBadge = document.getElementById('sv-category-badge');
+      catBadge.style.background = v.accent;
+      catBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>${v.category}</span>`;
+
+      document.getElementById('sv-duration-pill').textContent = `Thời lượng: ${v.durationLabel}`;
+      document.getElementById('sv-index-badge').textContent = `0${idx + 1} / 0${VIDEO_ADS_DATA.length}`;
+      document.getElementById('sv-title').textContent = v.title;
+      document.getElementById('sv-handle').textContent = v.handle;
+      document.getElementById('sv-brand').textContent = v.brand;
+      document.getElementById('sv-desc').textContent = v.desc;
+      document.getElementById('sv-angle').textContent = v.angle;
+      document.getElementById('sv-format').textContent = v.format;
+      document.getElementById('sv-role').textContent = v.role;
+      document.getElementById('sv-tiktok-link').href = v.tiktokUrl;
+      document.getElementById('sv-tags').innerHTML = v.tags
+        .map(t => `<span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.04]">${t}</span>`)
+        .join('');
+
+      document.getElementById('sv-dots').innerHTML = VIDEO_ADS_DATA
+        .map((item, i) => i === idx
+          ? `<span class="w-5 h-1.5 rounded-full transition-all" style="background: ${item.accent};"></span>`
+          : `<span class="w-1.5 h-1.5 rounded-full bg-black/15 transition-all cursor-pointer" onclick="selectVideo(${i}, false)"></span>`
+        ).join('');
+    }
+
+    function selectVideo(idx, autoPlay = false) {
+      if (idx < 0 || idx >= VIDEO_ADS_DATA.length) return;
+      currentVideoIndex = idx;
+      const v = VIDEO_ADS_DATA[idx];
+      syncSpotlightMeta(idx);
+      renderVideoFilmstrip();
+
+      if (spotlightVideo) {
+        const wasSame = spotlightVideo.getAttribute('src') === v.src;
+        if (!wasSame) {
+          spotlightVideo.pause();
+          spotlightVideo.src = v.src;
+          spotlightVideo.poster = v.poster;
+          spotlightVideo.load();
+        }
+        if (autoPlay) {
+          pauseAmbientForVideo();
+          spotlightVideo.play().then(() => updateSpotlightPlayUI(true)).catch(() => updateSpotlightPlayUI(false));
+          if (window.innerWidth < 1024) {
+            document.getElementById('video-spotlight-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else {
+          updateSpotlightPlayUI(false);
+        }
+      }
+      logEvent('Video.Showcase', 'Select_Ad_Video', { category: v.category, id: v.id });
+    }
+
+    function stepVideo(delta) {
+      const next = (currentVideoIndex + delta + VIDEO_ADS_DATA.length) % VIDEO_ADS_DATA.length;
+      selectVideo(next, false);
+    }
+
+    function filterVideos(filter) {
+      activeVideoFilter = filter;
+      document.querySelectorAll('.video-filter-pill').forEach(btn => {
+        const match = btn.getAttribute('data-filter') === filter;
+        if (match) {
+          btn.className = 'video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white border border-[#1D1D1F] shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'video-filter-pill apple-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-black/25 cursor-pointer';
+        }
+      });
+      if (filter !== 'all') {
+        const idx = VIDEO_ADS_DATA.findIndex(v => v.id === filter);
+        if (idx !== -1) {
+          selectVideo(idx, false);
+          return;
+        }
+      }
+      renderVideoFilmstrip();
+    }
+
+    function toggleSpotlightPlay() {
+      if (!spotlightVideo) return;
+      if (spotlightVideo.paused) {
+        if (lightboxVideo && !lightboxVideo.paused) lightboxVideo.pause();
+        pauseAmbientForVideo();
+        spotlightVideo.play().then(() => updateSpotlightPlayUI(true)).catch(err => console.warn(err));
+        const v = VIDEO_ADS_DATA[currentVideoIndex];
+        logEvent('Video.Showcase', 'Play_Ad_Video', { category: v.category, id: v.id });
+      } else {
+        spotlightVideo.pause();
+        updateSpotlightPlayUI(false);
+      }
+    }
+
+    function toggleSpotlightMute() {
+      if (!spotlightVideo) return;
+      spotlightVideo.muted = !spotlightVideo.muted;
+      const icon = document.getElementById('spotlight-mute-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', spotlightVideo.muted ? 'volume-x' : 'volume-2');
+        lucide.createIcons();
+      }
+    }
+
+    function scrubSpotlight(val) {
+      if (!spotlightVideo || !Number.isFinite(spotlightVideo.duration)) return;
+      spotlightVideo.currentTime = (val / 100) * spotlightVideo.duration;
+    }
+
+    if (spotlightVideo) {
+      spotlightVideo.addEventListener('timeupdate', () => {
+        const dur = spotlightVideo.duration || VIDEO_ADS_DATA[currentVideoIndex].duration;
+        const pct = dur ? (spotlightVideo.currentTime / dur) * 100 : 0;
+        const scrub = document.getElementById('spotlight-scrub');
+        const timer = document.getElementById('spotlight-timer');
+        if (scrub) scrub.value = pct;
+        if (timer) timer.textContent = `${fmtVideoTime(spotlightVideo.currentTime)} / ${fmtVideoTime(dur)}`;
+      });
+      spotlightVideo.addEventListener('play', () => updateSpotlightPlayUI(true));
+      spotlightVideo.addEventListener('pause', () => updateSpotlightPlayUI(false));
+      spotlightVideo.addEventListener('ended', () => updateSpotlightPlayUI(false));
+    }
+
+    // Lightbox Cinema Mode
+    function syncLightboxVideo(idx) {
+      const v = VIDEO_ADS_DATA[idx];
+      if (!v || !lightboxVideo) return;
+      lightboxVideo.src = v.src;
+      lightboxVideo.poster = v.poster;
+      const lbCat = document.getElementById('lb-category');
+      lbCat.textContent = v.category;
+      lbCat.style.background = v.accent;
+      document.getElementById('lb-title').textContent = v.title;
+      document.getElementById('lb-handle').textContent = `@${v.handle} • ${v.brand}`;
+      document.getElementById('lb-tiktok').href = v.tiktokUrl;
+      const counter = document.getElementById('lb-counter-mobile');
+      if (counter) counter.textContent = `0${idx + 1} / 0${VIDEO_ADS_DATA.length}`;
+    }
+
+    function openVideoLightbox(idx) {
+      currentVideoIndex = idx;
+      if (spotlightVideo && !spotlightVideo.paused) {
+        spotlightVideo.pause();
+        updateSpotlightPlayUI(false);
+      }
+      pauseAmbientForVideo();
+      syncLightboxVideo(idx);
+      syncSpotlightMeta(idx);
+      renderVideoFilmstrip();
+      const modal = document.getElementById('video-lightbox');
+      modal?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lightboxVideo?.play().catch(() => {});
+      logEvent('Video.Showcase', 'Open_Cinema_Lightbox', { id: VIDEO_ADS_DATA[idx].id });
+    }
+
+    function closeVideoLightbox() {
+      const modal = document.getElementById('video-lightbox');
+      if (!modal || modal.classList.contains('hidden')) return;
+      lightboxVideo?.pause();
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightboxVideo(delta) {
+      const next = (currentVideoIndex + delta + VIDEO_ADS_DATA.length) % VIDEO_ADS_DATA.length;
+      currentVideoIndex = next;
+      syncSpotlightMeta(next);
+      renderVideoFilmstrip();
+      syncLightboxVideo(next);
+      pauseAmbientForVideo();
+      lightboxVideo?.play().catch(() => {});
+    }
+
+    // Initialize Video Showcase
+    syncSpotlightMeta(0);
+    renderVideoFilmstrip();
   </script>
 </body>
 </html>
