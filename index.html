@@ -221,7 +221,7 @@
 <body class="paper-grain min-h-screen relative overflow-x-hidden selection:bg-cobalt selection:text-white">
 
   <!-- SKIP LINK -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cobalt focus:text-white focus:text-xs focus:font-semibold">
+  <a href="#main-content" data-i18n="skip" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cobalt focus:text-white focus:text-xs focus:font-semibold">
     Chuyển đến nội dung chính
   </a>
 
@@ -241,21 +241,26 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-body" aria-label="Điều hướng chính">
-        <a href="#about" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Định hướng</a>
-        <a href="#experience" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Kinh nghiệm</a>
-        <a href="#video-ads" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Video Ads</a>
-        <a href="#projects" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Dự án Web</a>
-        <a href="#skills" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Kỹ năng</a>
+        <a href="#about" data-i18n="nav_about" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Định hướng</a>
+        <a href="#experience" data-i18n="nav_exp" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Kinh nghiệm</a>
+        <a href="#video-ads" data-i18n="nav_video" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Video Ads</a>
+        <a href="#projects" data-i18n="nav_projects" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Dự án Web</a>
+        <a href="#skills" data-i18n="nav_skills" class="nav-link hover:text-cobalt transition-colors whitespace-nowrap">Kỹ năng</a>
       </nav>
 
       <!-- Actions -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle (VI / EN) -->
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-line text-[11px] font-mono font-semibold" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="vi" onclick="setLanguage('vi')" class="px-2 py-1 rounded-md bg-ink text-white cursor-pointer transition-colors">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="px-2 py-1 rounded-md text-body hover:text-ink cursor-pointer transition-colors">EN</button>
+        </div>
         <button onclick="openCvModal()" class="ed-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface hover:bg-subtle text-ink border border-line text-xs font-semibold cursor-pointer">
           <i data-lucide="file-text" class="w-3.5 h-3.5 text-cobalt"></i>
-          <span>Xem CV</span>
+          <span data-i18n="btn_view_cv">Xem CV</span>
         </button>
         <a href="#contact" class="ed-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold">
-          <span>Liên hệ</span>
+          <span data-i18n="btn_contact">Liên hệ</span>
         </a>
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-surface border border-line text-ink hover:bg-subtle cursor-pointer" aria-label="Mở menu">
           <i id="mobile-menu-icon" data-lucide="menu" class="w-4 h-4"></i>
@@ -265,15 +270,15 @@
 
     <!-- Mobile Drawer -->
     <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-line bg-surface px-4 py-3 space-y-1">
-      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">01. Định hướng công việc</a>
-      <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">02. Kinh nghiệm thực chiến</a>
-      <a href="#video-ads" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">03. Thư viện Video Ads (5 clip)</a>
-      <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">04. Dự án Web đang hoạt động</a>
-      <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">05. Kỹ năng &amp; Chứng chỉ</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">06. Liên hệ &amp; Hợp tác</a>
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="mob_about" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">01. Định hướng công việc</a>
+      <a href="#experience" onclick="toggleMobileMenu()" data-i18n="mob_exp" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">02. Kinh nghiệm thực chiến</a>
+      <a href="#video-ads" onclick="toggleMobileMenu()" data-i18n="mob_video" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">03. Thư viện Video Ads (5 clip)</a>
+      <a href="#projects" onclick="toggleMobileMenu()" data-i18n="mob_projects" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">04. Dự án Web đang hoạt động</a>
+      <a href="#skills" onclick="toggleMobileMenu()" data-i18n="mob_skills" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">05. Kỹ năng &amp; Chứng chỉ</a>
+      <a href="#contact" onclick="toggleMobileMenu()" data-i18n="mob_contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-subtle">06. Liên hệ &amp; Hợp tác</a>
       <div class="pt-2 flex gap-2 border-t border-line mt-2">
-        <button onclick="toggleMobileMenu(); openCvModal();" class="flex-1 py-2.5 rounded-lg bg-subtle text-ink text-xs font-semibold">Xem CV</button>
-        <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" class="flex-1 py-2.5 rounded-lg bg-cobalt text-white text-xs font-semibold text-center">Tải CV PDF</a>
+        <button onclick="toggleMobileMenu(); openCvModal();" data-i18n="btn_view_cv" class="flex-1 py-2.5 rounded-lg bg-subtle text-ink text-xs font-semibold">Xem CV</button>
+        <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" data-i18n="btn_dl_cv" class="flex-1 py-2.5 rounded-lg bg-cobalt text-white text-xs font-semibold text-center">Tải CV PDF</a>
       </div>
     </div>
   </header>
@@ -286,34 +291,34 @@
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 text-xs font-mono text-cobalt font-medium">
           <span class="w-2 h-2 rounded-full bg-live"></span>
-          <span>Sẵn sàng nhận việc: Full-time · Part-time · Remote (TP.HCM &amp; Online)</span>
+          <span data-i18n="hero_status">Sẵn sàng nhận việc: Full-time · Part-time · Remote (TP.HCM &amp; Online)</span>
         </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.025em] leading-[1.08] text-ink">
+        <h1 data-i18n-html="hero_h1" class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.025em] leading-[1.08] text-ink">
           Tư duy nội dung,<br>
           <span class="italic text-cobalt">kể chuyện thương hiệu</span> &amp; tự dựng web.
         </h1>
 
         <div class="space-y-3 text-[15px] text-body leading-[1.7] max-w-[60ch]">
-          <p>
+          <p data-i18n-html="hero_p1">
             Tôi là <strong class="text-ink font-semibold">Lê Hoàng Vũ</strong>, sinh viên năm 3 chuyên ngành Marketing tại Đại học Văn Hiến, định hướng phát triển trong lĩnh vực <strong class="text-ink font-semibold">Digital Marketing</strong>.
           </p>
-          <p>
+          <p data-i18n="hero_p2">
             Với kinh nghiệm sáng tạo nội dung, sản xuất video ngắn, triển khai truyền thông đa nền tảng cùng nền tảng phát triển website, tôi hướng đến việc kết hợp tư duy sáng tạo và công nghệ để tạo ra giá trị thiết thực cho doanh nghiệp.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a href="#projects" class="ed-btn inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-ink hover:bg-cobalt text-white text-sm font-semibold">
-            <span>Xem dự án Web</span>
+            <span data-i18n="hero_cta_web">Xem dự án Web</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
           <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" class="ed-btn inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-subtle border border-line text-ink text-sm font-semibold">
             <i data-lucide="download" class="w-4 h-4 text-cobalt"></i>
-            <span>Tải CV PDF</span>
+            <span data-i18n="btn_dl_cv">Tải CV PDF</span>
           </a>
           <a href="#video-ads" class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-cobalt hover:underline underline-offset-4">
-            <span>Xem 5 video quảng cáo</span>
+            <span data-i18n="hero_cta_videos">Xem 5 video quảng cáo</span>
             <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -328,24 +333,24 @@
           <div class="flex items-start justify-between gap-4 pt-1">
             <div>
               <h2 class="font-serif text-lg font-semibold text-ink leading-tight">Lê Hoàng Vũ (Cá)</h2>
-              <p class="text-xs text-muted mt-0.5">Digital Marketing &amp; Content Creator · Tân Phú, TP.HCM</p>
+              <p data-i18n="portrait_sub" class="text-xs text-muted mt-0.5">Digital Marketing &amp; Content Creator · Tân Phú, TP.HCM</p>
             </div>
-            <button onclick="openCvModal()" class="ed-btn shrink-0 px-3 py-1.5 rounded-lg bg-subtle hover:bg-ink hover:text-white text-ink text-[11px] font-semibold cursor-pointer">
+            <button onclick="openCvModal()" data-i18n="portrait_btn" class="ed-btn shrink-0 px-3 py-1.5 rounded-lg bg-subtle hover:bg-ink hover:text-white text-ink text-[11px] font-semibold cursor-pointer">
               Xem hồ sơ
             </button>
           </div>
           <div class="grid grid-cols-3 divide-x divide-line border-t border-line pt-3.5 text-center">
             <div class="px-1">
-              <div class="text-sm font-bold text-ink">Năm 3</div>
-              <div class="text-[11px] text-muted mt-0.5">Marketing VHU</div>
+              <div data-i18n="stat_year_val" class="text-sm font-bold text-ink">Năm 3</div>
+              <div data-i18n="stat_year_lbl" class="text-[11px] text-muted mt-0.5">Marketing VHU</div>
             </div>
             <div class="px-1">
               <div class="text-sm font-bold text-cobalt font-mono">3.1 / 4.0</div>
-              <div class="text-[11px] text-muted mt-0.5">GPA hiện tại</div>
+              <div data-i18n="stat_gpa_lbl" class="text-[11px] text-muted mt-0.5">GPA hiện tại</div>
             </div>
             <div class="px-1">
               <div class="text-sm font-bold text-ink">03 / 2026</div>
-              <div class="text-[11px] text-muted mt-0.5">Thực chiến DN</div>
+              <div data-i18n="stat_exp_lbl" class="text-[11px] text-muted mt-0.5">Thực chiến DN</div>
             </div>
           </div>
         </div>
@@ -356,8 +361,8 @@
     <section id="about" class="scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-lineStrong/70">
         <div>
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">01 · Định hướng nghề nghiệp</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Mục tiêu &amp; lợi thế khác biệt</h2>
+          <span data-i18n="about_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">01 · Định hướng nghề nghiệp</span>
+          <h2 data-i18n="about_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Mục tiêu &amp; lợi thế khác biệt</h2>
         </div>
         <span class="text-xs text-muted font-mono">Digital Marketing Specialist</span>
       </div>
@@ -366,8 +371,8 @@
         <!-- Career Objective: Combined + 5 Specific Tracks -->
         <article class="lg:col-span-7 ed-card rounded-2xl p-6 sm:p-8 space-y-5">
           <div class="space-y-2">
-            <span class="text-[11px] font-mono text-cobalt font-semibold uppercase tracking-wider">Định hướng công việc</span>
-            <p class="text-[15px] text-body leading-[1.68]">
+            <span data-i18n="about_card_lbl" class="text-[11px] font-mono text-cobalt font-semibold uppercase tracking-wider">Định hướng công việc</span>
+            <p data-i18n="about_intro" class="text-[15px] text-body leading-[1.68]">
               Tôi hướng tới vai trò kết hợp linh hoạt giữa sáng tạo, bán hàng và công nghệ trong môi trường số — đồng thời sẵn sàng đảm nhiệm độc lập từng vị trí chuyên biệt theo nhu cầu của doanh nghiệp:
             </p>
           </div>
@@ -375,23 +380,23 @@
           <div class="divide-y divide-line border-t border-line">
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
               <span class="sm:col-span-3 text-sm font-bold text-ink">Marketing</span>
-              <p class="sm:col-span-9 text-sm text-body leading-relaxed">Lên kế hoạch, triển khai và tối ưu chiến dịch đa kênh, gắn kết thông điệp với trang đích để tạo giá trị thực tế.</p>
+              <p data-i18n="track_marketing" class="sm:col-span-9 text-sm text-body leading-relaxed">Lên kế hoạch, triển khai và tối ưu chiến dịch đa kênh, gắn kết thông điệp với trang đích để tạo giá trị thực tế.</p>
             </div>
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
               <span class="sm:col-span-3 text-sm font-bold text-ink">Sales</span>
-              <p class="sm:col-span-9 text-sm text-body leading-relaxed">Tư vấn đúng nhu cầu, trình bày giá trị sản phẩm rõ ràng và chăm sóc khách hàng xuyên suốt để nâng cao tỷ lệ chốt đơn.</p>
+              <p data-i18n="track_sales" class="sm:col-span-9 text-sm text-body leading-relaxed">Tư vấn đúng nhu cầu, trình bày giá trị sản phẩm rõ ràng và chăm sóc khách hàng xuyên suốt để nâng cao tỷ lệ chốt đơn.</p>
             </div>
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
               <span class="sm:col-span-3 text-sm font-bold text-ink">Front-End</span>
-              <p class="sm:col-span-9 text-sm text-body leading-relaxed">Thiết kế và xây dựng giao diện web, Landing Page gọn nhẹ, tương thích tốt di động và tối ưu trải nghiệm người dùng.</p>
+              <p data-i18n="track_fe" class="sm:col-span-9 text-sm text-body leading-relaxed">Thiết kế và xây dựng giao diện web, Landing Page gọn nhẹ, tương thích tốt di động và tối ưu trải nghiệm người dùng.</p>
             </div>
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
               <span class="sm:col-span-3 text-sm font-bold text-ink">Content</span>
-              <p class="sm:col-span-9 text-sm text-body leading-relaxed">Viết bài theo khung AIDA, biên soạn kịch bản video ngắn giữ chân người xem và chuẩn hóa giọng văn từng ngành hàng.</p>
+              <p data-i18n="track_content" class="sm:col-span-9 text-sm text-body leading-relaxed">Viết bài theo khung AIDA, biên soạn kịch bản video ngắn giữ chân người xem và chuẩn hóa giọng văn từng ngành hàng.</p>
             </div>
             <div class="pt-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
               <span class="sm:col-span-3 text-sm font-bold text-ink">Social Media</span>
-              <p class="sm:col-span-9 text-sm text-body leading-relaxed">Quản trị kênh TikTok, Facebook; duy trì lịch đăng đều đặn, theo dõi phản hồi và phát triển cộng đồng tự nhiên.</p>
+              <p data-i18n="track_social" class="sm:col-span-9 text-sm text-body leading-relaxed">Quản trị kênh TikTok, Facebook; duy trì lịch đăng đều đặn, theo dõi phản hồi và phát triển cộng đồng tự nhiên.</p>
             </div>
           </div>
 
@@ -408,33 +413,33 @@
         <div class="lg:col-span-5 space-y-5">
           <div class="ed-card rounded-2xl p-6 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-muted uppercase tracking-wider font-semibold">Học vấn &amp; hoạt động</span>
-              <span class="text-xs font-mono text-cobalt font-semibold">2023 – nay</span>
+              <span data-i18n="edu_lbl" class="text-[11px] font-mono text-muted uppercase tracking-wider font-semibold">Học vấn &amp; hoạt động</span>
+              <span data-i18n="edu_time" class="text-xs font-mono text-cobalt font-semibold">2023 – nay</span>
             </div>
-            <h3 class="font-serif text-lg font-semibold text-ink">Đại học Văn Hiến (VHU)</h3>
-            <p class="text-sm text-body leading-relaxed">
+            <h3 data-i18n="edu_title" class="font-serif text-lg font-semibold text-ink">Đại học Văn Hiến (VHU)</h3>
+            <p data-i18n="edu_desc" class="text-sm text-body leading-relaxed">
               Sinh viên năm 3 chuyên ngành Marketing. Các môn học tiêu biểu: Truyền thông số, Quản trị thương hiệu và Content Marketing.
             </p>
             <div class="pt-3 border-t border-line text-sm text-body flex items-start gap-2.5">
               <i data-lucide="users" class="w-4 h-4 text-cobalt shrink-0 mt-0.5"></i>
-              <span><strong class="text-ink font-semibold">Chủ nhiệm CLB Nhật Bản Học Shindou (2025 – 2026):</strong> quản lý hơn 50 thành viên và CTV, định hướng truyền thông Fanpage và tổ chức workshop văn hóa.</span>
+              <span data-i18n-html="edu_club"><strong class="text-ink font-semibold">Chủ nhiệm CLB Nhật Bản Học Shindou (2025 – 2026):</strong> quản lý hơn 50 thành viên và CTV, định hướng truyền thông Fanpage và tổ chức workshop văn hóa.</span>
             </div>
           </div>
 
           <div class="ed-card rounded-2xl p-6 space-y-3.5">
-            <span class="text-[11px] font-mono text-cobalt uppercase tracking-wider font-semibold block">Lợi thế bổ trợ: Marketer biết làm web</span>
+            <span data-i18n="edge_lbl" class="text-[11px] font-mono text-cobalt uppercase tracking-wider font-semibold block">Lợi thế bổ trợ: Marketer biết làm web</span>
             <ul class="space-y-2.5 text-sm text-body">
               <li class="flex items-start gap-2.5">
                 <i data-lucide="layout" class="w-4 h-4 text-cobalt shrink-0 mt-0.5"></i>
-                <span>Tự thiết kế, chỉnh sửa Landing Page và giao diện bán hàng mà không cần chờ đội kỹ thuật.</span>
+                <span data-i18n="edge_1">Tự thiết kế, chỉnh sửa Landing Page và giao diện bán hàng mà không cần chờ đội kỹ thuật.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <i data-lucide="activity" class="w-4 h-4 text-cobalt shrink-0 mt-0.5"></i>
-                <span>Chủ động cấu hình Meta Pixel, Conversions API và GA4 ở tầng mã nguồn.</span>
+                <span data-i18n="edge_2">Chủ động cấu hình Meta Pixel, Conversions API và GA4 ở tầng mã nguồn.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <i data-lucide="database" class="w-4 h-4 text-cobalt shrink-0 mt-0.5"></i>
-                <span>Sử dụng SQL, Python và công cụ AI để tổng hợp thông tin, tối ưu quy trình làm việc.</span>
+                <span data-i18n="edge_3">Sử dụng SQL, Python và công cụ AI để tổng hợp thông tin, tối ưu quy trình làm việc.</span>
               </li>
             </ul>
           </div>
@@ -446,10 +451,10 @@
     <section id="experience" class="scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-lineStrong/70">
         <div>
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">02 · Quá trình làm việc</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Kinh nghiệm &amp; dự án độc lập</h2>
+          <span data-i18n="exp_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">02 · Quá trình làm việc</span>
+          <h2 data-i18n="exp_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Kinh nghiệm &amp; dự án độc lập</h2>
         </div>
-        <span class="text-xs text-muted font-mono">Doanh nghiệp · E-Commerce · Freelance</span>
+        <span data-i18n="exp_sub" class="text-xs text-muted font-mono">Doanh nghiệp · E-Commerce · Freelance</span>
       </div>
 
       <div class="ed-card rounded-2xl divide-y divide-line">
@@ -461,13 +466,13 @@
             <p class="text-xs font-medium text-muted">Content Creator &amp; Social Media</p>
           </div>
           <div class="md:col-span-8 space-y-3 text-sm text-body leading-relaxed">
-            <p>
+            <p data-i18n="exp1_p">
               Lên kế hoạch nội dung và sản xuất bài viết Fanpage định kỳ cho các dòng sản phẩm tiêu dùng (Túi mù thời trang, Sách, Kẹo Pandu, Ngũ cốc, Bao bì B2B và Gia dụng).
             </p>
             <ul class="space-y-1.5">
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Viết kịch bản video ngắn (TikTok / Reels) chú trọng hook 3 giây đầu và dựng hoàn thiện bằng CapCut, Canva.</span></li>
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Áp dụng cấu trúc Copywriting AIDA và định hình giọng văn phù hợp cho từng ngành hàng.</span></li>
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Phối hợp thử nghiệm nhiều góc nội dung khác nhau để tìm định dạng thu hút người xem tự nhiên tốt hơn.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp1_li1">Viết kịch bản video ngắn (TikTok / Reels) chú trọng hook 3 giây đầu và dựng hoàn thiện bằng CapCut, Canva.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp1_li2">Áp dụng cấu trúc Copywriting AIDA và định hình giọng văn phù hợp cho từng ngành hàng.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp1_li3">Phối hợp thử nghiệm nhiều góc nội dung khác nhau để tìm định dạng thu hút người xem tự nhiên tốt hơn.</span></li>
             </ul>
           </div>
         </article>
@@ -475,17 +480,17 @@
         <!-- Role 2 -->
         <article class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
           <div class="md:col-span-4 space-y-1">
-            <span class="text-xs font-mono text-cobalt font-semibold">Dự án độc lập · 2026</span>
-            <h3 class="font-serif text-xl font-semibold text-ink">LITBOOK (E-Commerce Sách)</h3>
+            <span data-i18n="exp2_time" class="text-xs font-mono text-cobalt font-semibold">Dự án độc lập · 2026</span>
+            <h3 data-i18n="exp2_title" class="font-serif text-xl font-semibold text-ink">LITBOOK (E-Commerce Sách)</h3>
             <p class="text-xs font-medium text-muted">Content Creative &amp; Media Buyer</p>
           </div>
           <div class="md:col-span-8 space-y-3 text-sm text-body leading-relaxed">
-            <p>
+            <p data-i18n="exp2_p">
               Trực tiếp xây dựng toàn bộ luồng triển khai bán sách trực tuyến trên Facebook từ khâu ý tưởng, quay dựng video ngắn, quản lý nội dung sản phẩm đến vận hành chiến dịch quảng cáo chuyển đổi.
             </p>
             <ul class="space-y-1.5">
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Tự viết kịch bản, quay và dựng chuỗi video giới thiệu sách hướng tới nhóm khách hàng trẻ quan tâm đến phát triển bản thân và AI.</span></li>
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Thiết lập, theo dõi và tối ưu liên tục thông điệp quảng cáo, tệp khách hàng và trải nghiệm trang đích để giữ hiệu quả ổn định.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp2_li1">Tự viết kịch bản, quay và dựng chuỗi video giới thiệu sách hướng tới nhóm khách hàng trẻ quan tâm đến phát triển bản thân và AI.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp2_li2">Thiết lập, theo dõi và tối ưu liên tục thông điệp quảng cáo, tệp khách hàng và trải nghiệm trang đích để giữ hiệu quả ổn định.</span></li>
             </ul>
           </div>
         </article>
@@ -493,17 +498,17 @@
         <!-- Role 3 -->
         <article class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
           <div class="md:col-span-4 space-y-1">
-            <span class="text-xs font-mono text-cobalt font-semibold">Freelance · 2 năm gần đây</span>
+            <span data-i18n="exp3_time" class="text-xs font-mono text-cobalt font-semibold">Freelance · 2 năm gần đây</span>
             <h3 class="font-serif text-xl font-semibold text-ink">Web Builder &amp; Tracking</h3>
-            <p class="text-xs font-medium text-muted">Thiết kế giao diện &amp; hạ tầng đo lường</p>
+            <p data-i18n="exp3_role" class="text-xs font-medium text-muted">Thiết kế giao diện &amp; hạ tầng đo lường</p>
           </div>
           <div class="md:col-span-8 space-y-3 text-sm text-body leading-relaxed">
-            <p>
+            <p data-i18n="exp3_p">
               Tự tay xây dựng các website bán hàng, cửa hàng sản phẩm số và trang đích chuẩn responsive di động, tối ưu tốc độ tải nhanh và trải nghiệm đặt hàng gọn nhẹ.
             </p>
             <ul class="space-y-1.5">
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Thiết kế và triển khai website trực tuyến như Shark Store, Kho Sỉ Bao Bì và Landing Page GFTN.</span></li>
-              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span>Tích hợp sự kiện theo dõi chuyển đổi qua Facebook Pixel, Conversions API (CAPI) và Google Analytics 4.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp3_li1">Thiết kế và triển khai website trực tuyến như Ocean Sea Studios, Shark Store, Kho Sỉ Bao Bì và Landing Page GFTN.</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"></span><span data-i18n="exp3_li2">Tích hợp sự kiện theo dõi chuyển đổi qua Facebook Pixel, Conversions API (CAPI) và Google Analytics 4.</span></li>
             </ul>
           </div>
         </article>
@@ -514,36 +519,36 @@
     <section id="video-ads" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-lineStrong/70">
         <div>
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">03 · Thư viện nội dung</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Video quảng cáo ngắn đa ngành</h2>
-          <p class="text-sm text-body mt-1.5 max-w-2xl">
+          <span data-i18n="vid_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">03 · Thư viện nội dung</span>
+          <h2 data-i18n="vid_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Video quảng cáo ngắn đa ngành</h2>
+          <p data-i18n="vid_p" class="text-sm text-body mt-1.5 max-w-2xl">
             5 video TikTok / Reels thực tế do tôi tự lên kịch bản, đứng khung hình và dựng hoàn thiện. Chọn từng khung bên dưới để xem ngay hoặc bật chế độ toàn màn hình.
           </p>
         </div>
         <button onclick="openVideoLightbox(currentVideoIndex)" class="ed-btn self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink hover:bg-cobalt text-white text-xs font-semibold cursor-pointer shrink-0">
           <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-          <span>Xem toàn màn hình</span>
+          <span data-i18n="vid_btn_cinema">Xem toàn màn hình</span>
         </button>
       </div>
 
       <!-- Filter Pills -->
       <div id="video-filter-bar" class="flex flex-wrap items-center gap-2">
-        <button data-filter="all" onclick="filterVideos('all')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white border border-ink cursor-pointer">
+        <button data-filter="all" data-i18n="flt_all" onclick="filterVideos('all')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white border border-ink cursor-pointer">
           Tất cả (5)
         </button>
-        <button data-filter="quanao" onclick="filterVideos('quanao')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
+        <button data-filter="quanao" data-i18n="flt_quanao" onclick="filterVideos('quanao')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
           Quần áo
         </button>
-        <button data-filter="anvat" onclick="filterVideos('anvat')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
+        <button data-filter="anvat" data-i18n="flt_anvat" onclick="filterVideos('anvat')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
           Ăn vặt
         </button>
-        <button data-filter="mypham" onclick="filterVideos('mypham')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
+        <button data-filter="mypham" data-i18n="flt_mypham" onclick="filterVideos('mypham')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
           Mỹ phẩm
         </button>
-        <button data-filter="giadung" onclick="filterVideos('giadung')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
+        <button data-filter="giadung" data-i18n="flt_giadung" onclick="filterVideos('giadung')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
           Gia dụng
         </button>
-        <button data-filter="vanphongpham" onclick="filterVideos('vanphongpham')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
+        <button data-filter="vanphongpham" data-i18n="flt_vanphongpham" onclick="filterVideos('vanphongpham')" class="video-filter-pill ed-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-body border border-line hover:border-lineStrong cursor-pointer">
           Văn phòng phẩm
         </button>
       </div>
@@ -628,15 +633,15 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 border-y border-line py-4 text-xs">
               <div>
-                <span class="text-[10px] font-mono text-muted uppercase block">Góc tiếp cận</span>
+                <span data-i18n="sv_lbl_angle" class="text-[10px] font-mono text-muted uppercase block">Góc tiếp cận</span>
                 <span id="sv-angle" class="font-semibold text-ink mt-1 block">Unboxing gây tò mò</span>
               </div>
               <div>
-                <span class="text-[10px] font-mono text-muted uppercase block">Định dạng</span>
+                <span data-i18n="sv_lbl_format" class="text-[10px] font-mono text-muted uppercase block">Định dạng</span>
                 <span id="sv-format" class="font-semibold text-ink mt-1 block">TikTok &amp; Reels · 9:16</span>
               </div>
               <div>
-                <span class="text-[10px] font-mono text-muted uppercase block">Vai trò</span>
+                <span data-i18n="sv_lbl_role" class="text-[10px] font-mono text-muted uppercase block">Vai trò</span>
                 <span id="sv-role" class="font-semibold text-ink mt-1 block">Kịch bản, Quay &amp; Dựng</span>
               </div>
             </div>
@@ -650,10 +655,10 @@
               </button>
               <button onclick="openVideoLightbox(currentVideoIndex)" class="ed-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface hover:bg-subtle border border-line text-ink text-xs sm:text-sm font-semibold cursor-pointer">
                 <i data-lucide="expand" class="w-4 h-4 text-cobalt"></i>
-                <span>Toàn màn hình</span>
+                <span data-i18n="vid_btn_full">Toàn màn hình</span>
               </button>
               <a id="sv-tiktok-link" href="https://www.tiktok.com/@ti.m.x8/video/7708604095262739732" target="_blank" rel="noopener noreferrer" class="ed-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-subtle hover:bg-line text-ink text-xs sm:text-sm font-semibold">
-                <span>Mở TikTok</span>
+                <span data-i18n="vid_btn_tiktok">Mở TikTok</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
               </a>
             </div>
@@ -661,11 +666,11 @@
             <div class="flex items-center justify-between pt-3 border-t border-line">
               <button onclick="stepVideo(-1)" class="ed-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-body hover:text-ink hover:bg-subtle cursor-pointer">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span>Video trước</span>
+                <span data-i18n="vid_prev">Video trước</span>
               </button>
               <div id="sv-dots" class="flex items-center gap-1.5"></div>
               <button onclick="stepVideo(1)" class="ed-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-body hover:text-ink hover:bg-subtle cursor-pointer">
-                <span>Video tiếp</span>
+                <span data-i18n="vid_next">Video tiếp</span>
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -681,13 +686,13 @@
     <section id="projects" class="scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-lineStrong/70">
         <div>
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">04 · Sản phẩm web đang hoạt động</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Dự án web thực tế</h2>
-          <p class="text-sm text-body mt-1.5 max-w-2xl">
+          <span data-i18n="proj_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">04 · Sản phẩm web đang hoạt động</span>
+          <h2 data-i18n="proj_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Dự án web thực tế</h2>
+          <p data-i18n="proj_p" class="text-sm text-body mt-1.5 max-w-2xl">
             Các website đang vận hành trực tuyến — bấm vào từng thẻ để mở xem trực tiếp giao diện thật.
           </p>
         </div>
-        <span class="text-xs font-mono text-muted">4 website live</span>
+        <span data-i18n="proj_count" class="text-xs font-mono text-muted">4 website live</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -695,11 +700,11 @@
         <article class="ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs font-mono text-muted">
-              <span>Dự án 01 · IT Outsourcing &amp; AI</span>
+              <span data-i18n="p1_tag">Dự án 01 · IT Outsourcing &amp; AI</span>
               <span class="text-live font-semibold">● Live</span>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Ocean Sea Studios</h3>
-            <p class="text-sm text-body leading-relaxed">
+            <p data-i18n="p1_desc" class="text-sm text-body leading-relaxed">
               Website giới thiệu dịch vụ phát triển sản phẩm số tại TP.HCM: xây dựng web, app, game 2D/3D, Web3, tích hợp AI Automation và cung ứng developer linh hoạt theo yêu cầu.
             </p>
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted pt-1">
@@ -711,7 +716,7 @@
           <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
             <span class="text-xs font-mono text-muted truncate">ocean-sea-studios.pages.dev</span>
             <a href="https://ocean-sea-studios.pages.dev/" target="_blank" rel="noopener noreferrer" class="ed-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold">
-              <span>Mở trang</span>
+              <span data-i18n="btn_open_site">Mở trang</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -721,11 +726,11 @@
         <article class="ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs font-mono text-muted">
-              <span>Dự án 02 · Sản phẩm số</span>
+              <span data-i18n="p2_tag">Dự án 02 · Sản phẩm số</span>
               <span class="text-live font-semibold">● Live</span>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Shark Store</h3>
-            <p class="text-sm text-body leading-relaxed">
+            <p data-i18n="p2_desc" class="text-sm text-body leading-relaxed">
               Cửa hàng phân phối phần mềm và tài khoản giải trí bản quyền (Spotify, YouTube Premium, Netflix 4K, Adobe, Canva, Discord Nitro, ChatGPT Plus, Super Grok). Thiết kế rõ danh mục, tìm kiếm nhanh và luồng hỗ trợ trực tiếp 2 bước.
             </p>
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted pt-1">
@@ -737,7 +742,7 @@
           <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
             <span class="text-xs font-mono text-muted truncate">sharkstore.id.vn</span>
             <a href="https://sharkstore.id.vn/" target="_blank" rel="noopener noreferrer" class="ed-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold">
-              <span>Mở trang</span>
+              <span data-i18n="btn_open_site">Mở trang</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -747,11 +752,11 @@
         <article class="ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs font-mono text-muted">
-              <span>Dự án 03 · B2B Commerce</span>
+              <span data-i18n="p3_tag">Dự án 03 · B2B Commerce</span>
               <span class="text-live font-semibold">● Live</span>
             </div>
             <h3 class="font-serif text-xl font-semibold text-ink">Kho Sỉ Bao Bì</h3>
-            <p class="text-sm text-body leading-relaxed">
+            <p data-i18n="p3_desc" class="text-sm text-body leading-relaxed">
               Website bán sỉ bao bì công nghiệp phục vụ hoạt động giới thiệu sản phẩm và thu thập khách hàng B2B. Tự tay xây dựng frontend responsive, triển khai đám mây Render và tích hợp hạ tầng theo dõi sự kiện chuyển đổi.
             </p>
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted pt-1">
@@ -763,7 +768,7 @@
           <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
             <span class="text-xs font-mono text-muted truncate">khosibaobi.onrender.com</span>
             <a href="https://khosibaobi.onrender.com/" target="_blank" rel="noopener noreferrer" class="ed-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface hover:bg-ink hover:text-white border border-line text-xs font-semibold text-ink">
-              <span>Mở trang</span>
+              <span data-i18n="btn_open_site">Mở trang</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -773,11 +778,11 @@
         <article class="ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs font-mono text-muted">
-              <span>Dự án 04 · Landing Page</span>
+              <span data-i18n="p4_tag">Dự án 04 · Landing Page</span>
               <span class="text-live font-semibold">● Live</span>
             </div>
             <h3 class="font-serif text-xl font-semibold text-ink">Landing Page GFTN Showcase</h3>
-            <p class="text-sm text-body leading-relaxed">
+            <p data-i18n="p4_desc" class="text-sm text-body leading-relaxed">
               Trang đích tĩnh gọn nhẹ, tập trung vào bố cục trực quan và tốc độ phản hồi nhanh trên cả máy tính lẫn điện thoại. Thể hiện khả năng tự tổ chức layout, hoàn thiện giao diện và đưa trang lên môi trường trực tuyến.
             </p>
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted pt-1">
@@ -789,7 +794,7 @@
           <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
             <span class="text-xs font-mono text-muted truncate">landing-page-gftn.onrender.com</span>
             <a href="https://landing-page-gftn.onrender.com/" target="_blank" rel="noopener noreferrer" class="ed-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface hover:bg-ink hover:text-white border border-line text-xs font-semibold text-ink">
-              <span>Mở trang</span>
+              <span data-i18n="btn_open_site">Mở trang</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -801,8 +806,8 @@
     <section id="skills" class="scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-lineStrong/70">
         <div>
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">05 · Năng lực &amp; công cụ</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Kỹ năng &amp; chứng chỉ xác thực</h2>
+          <span data-i18n="sk_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">05 · Năng lực &amp; công cụ</span>
+          <h2 data-i18n="sk_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] mt-1">Kỹ năng &amp; chứng chỉ xác thực</h2>
         </div>
         <span class="text-xs text-muted font-mono">Creative · Web · Data · AI</span>
       </div>
@@ -812,28 +817,28 @@
         <div class="ed-card rounded-2xl p-5 space-y-2.5">
           <i data-lucide="pen-tool" class="w-5 h-5 text-cobalt"></i>
           <h3 class="font-semibold text-ink text-[15px]">Content &amp; Social Media</h3>
-          <p class="text-xs text-body leading-relaxed">Lên kế hoạch nội dung đa kênh, viết kịch bản video ngắn, Copywriting AIDA và quản lý Fanpage.</p>
+          <p data-i18n="sk1_p" class="text-xs text-body leading-relaxed">Lên kế hoạch nội dung đa kênh, viết kịch bản video ngắn, Copywriting AIDA và quản lý Fanpage.</p>
         </div>
         <div class="ed-card rounded-2xl p-5 space-y-2.5">
           <i data-lucide="video" class="w-5 h-5 text-cobalt"></i>
-          <h3 class="font-semibold text-ink text-[15px]">Quay dựng &amp; thiết kế</h3>
-          <p class="text-xs text-body leading-relaxed">Sản xuất video TikTok / Reels, cắt dựng nhịp nhanh bằng CapCut và thiết kế ấn phẩm bằng Canva.</p>
+          <h3 data-i18n="sk2_t" class="font-semibold text-ink text-[15px]">Quay dựng &amp; thiết kế</h3>
+          <p data-i18n="sk2_p" class="text-xs text-body leading-relaxed">Sản xuất video TikTok / Reels, cắt dựng nhịp nhanh bằng CapCut và thiết kế ấn phẩm bằng Canva.</p>
         </div>
         <div class="ed-card rounded-2xl p-5 space-y-2.5">
           <i data-lucide="code-2" class="w-5 h-5 text-cobalt"></i>
           <h3 class="font-semibold text-ink text-[15px]">Web &amp; Tracking</h3>
-          <p class="text-xs text-body leading-relaxed">Xây dựng website / Landing Page (HTML, CSS, JS), cấu hình Meta Pixel, Conversions API và GA4.</p>
+          <p data-i18n="sk3_p" class="text-xs text-body leading-relaxed">Xây dựng website / Landing Page (HTML, CSS, JS), cấu hình Meta Pixel, Conversions API và GA4.</p>
         </div>
         <div class="ed-card rounded-2xl p-5 space-y-2.5">
           <i data-lucide="sparkles" class="w-5 h-5 text-cobalt"></i>
-          <h3 class="font-semibold text-ink text-[15px]">Dữ liệu &amp; AI Workflow</h3>
-          <p class="text-xs text-body leading-relaxed">Truy vấn dữ liệu bằng SQL, xử lý bằng Python và ứng dụng ChatGPT, Claude, Antigravity tăng tốc sáng tạo.</p>
+          <h3 data-i18n="sk4_t" class="font-semibold text-ink text-[15px]">Dữ liệu &amp; AI Workflow</h3>
+          <p data-i18n="sk4_p" class="text-xs text-body leading-relaxed">Truy vấn dữ liệu bằng SQL, xử lý bằng Python và ứng dụng ChatGPT, Claude, Antigravity tăng tốc sáng tạo.</p>
         </div>
       </div>
 
       <!-- Toolset Chips -->
       <div class="ed-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <span class="text-xs font-mono text-muted uppercase tracking-wider font-semibold shrink-0">Bộ công cụ sử dụng</span>
+        <span data-i18n="tools_lbl" class="text-xs font-mono text-muted uppercase tracking-wider font-semibold shrink-0">Bộ công cụ sử dụng</span>
         <div class="flex flex-wrap gap-2 text-xs font-medium text-ink">
           <span class="px-3 py-1.5 rounded-lg bg-subtle border border-line">Canva</span>
           <span class="px-3 py-1.5 rounded-lg bg-subtle border border-line">CapCut</span>
@@ -852,11 +857,11 @@
       <div class="ed-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
           <div>
-            <span class="text-[11px] font-mono text-cobalt uppercase font-semibold tracking-wider">Chứng chỉ xác thực trực tuyến</span>
+            <span data-i18n="hr_eyebrow" class="text-[11px] font-mono text-cobalt uppercase font-semibold tracking-wider">Chứng chỉ xác thực trực tuyến</span>
             <h3 class="font-serif text-xl font-semibold text-ink mt-0.5">HackerRank · @txt6485</h3>
           </div>
           <a href="https://www.hackerrank.com/profile/txt6485" target="_blank" rel="noopener noreferrer" class="ed-btn self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface hover:bg-ink hover:text-white border border-line text-xs font-semibold text-ink">
-            <span>Mở hồ sơ HackerRank</span>
+            <span data-i18n="hr_btn">Mở hồ sơ HackerRank</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -866,19 +871,19 @@
             <div>
               <span class="font-mono text-muted text-[10px]">Domain Badge</span>
               <h4 class="text-sm font-bold text-ink mt-1">Python (Gold · 5★)</h4>
-              <p class="text-body mt-1 leading-relaxed">Hoàn thành các bài toán thuật toán và xử lý cấu trúc dữ liệu.</p>
+              <p data-i18n="cert1_p" class="text-body mt-1 leading-relaxed">Hoàn thành các bài toán thuật toán và xử lý cấu trúc dữ liệu.</p>
             </div>
-            <span class="font-mono text-live font-semibold">Đã đạt</span>
+            <span data-i18n="cert_earned" class="font-mono text-live font-semibold">Đã đạt</span>
           </div>
 
           <div class="p-4 rounded-xl bg-paper border border-line flex flex-col justify-between gap-3">
             <div>
               <span class="font-mono text-muted text-[10px]">ID: ee91e7bb803c</span>
               <h4 class="text-sm font-bold text-ink mt-1">SQL (Advanced)</h4>
-              <p class="text-body mt-1 leading-relaxed">Truy vấn cơ sở dữ liệu quan hệ và tối ưu truy vấn phân tích.</p>
+              <p data-i18n="cert2_p" class="text-body mt-1 leading-relaxed">Truy vấn cơ sở dữ liệu quan hệ và tối ưu truy vấn phân tích.</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/ee91e7bb803c" target="_blank" rel="noopener noreferrer" class="text-cobalt font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Xác minh</span>
+              <span data-i18n="cert_verify">Xác minh</span>
               <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
             </a>
           </div>
@@ -887,10 +892,10 @@
             <div>
               <span class="font-mono text-muted text-[10px]">ID: 918e7c76a438</span>
               <h4 class="text-sm font-bold text-ink mt-1">SQL (Intermediate)</h4>
-              <p class="text-body mt-1 leading-relaxed">Joins, Subqueries, Aggregations và Window Functions.</p>
+              <p data-i18n="cert3_p" class="text-body mt-1 leading-relaxed">Joins, Subqueries, Aggregations và Window Functions.</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/918e7c76a438" target="_blank" rel="noopener noreferrer" class="text-cobalt font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Xác minh</span>
+              <span data-i18n="cert_verify">Xác minh</span>
               <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
             </a>
           </div>
@@ -899,10 +904,10 @@
             <div>
               <span class="font-mono text-muted text-[10px]">ID: 44a067396d45</span>
               <h4 class="text-sm font-bold text-ink mt-1">Python (Basic)</h4>
-              <p class="text-body mt-1 leading-relaxed">Nền tảng lập trình và tự động hóa tác vụ dữ liệu.</p>
+              <p data-i18n="cert4_p" class="text-body mt-1 leading-relaxed">Nền tảng lập trình và tự động hóa tác vụ dữ liệu.</p>
             </div>
             <a href="https://www.hackerrank.com/certificates/44a067396d45" target="_blank" rel="noopener noreferrer" class="text-cobalt font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Xác minh</span>
+              <span data-i18n="cert_verify">Xác minh</span>
               <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
             </a>
           </div>
@@ -914,11 +919,11 @@
     <section id="contact" class="scroll-mt-24">
       <div class="ed-card rounded-2xl p-7 sm:p-10 lg:p-12 space-y-8">
         <div class="max-w-2xl space-y-3">
-          <span class="text-xs font-mono text-cobalt font-semibold tracking-wider">06 · Liên hệ &amp; hợp tác</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] leading-tight">
+          <span data-i18n="ct_eyebrow" class="text-xs font-mono text-cobalt font-semibold tracking-wider">06 · Liên hệ &amp; hợp tác</span>
+          <h2 data-i18n="ct_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.02em] leading-tight">
             Sẵn sàng đồng hành cùng doanh nghiệp ở vị trí Full-time, Part-time hoặc Remote.
           </h2>
-          <p class="text-sm sm:text-[15px] text-body leading-relaxed">
+          <p data-i18n="ct_p" class="text-sm sm:text-[15px] text-body leading-relaxed">
             Nếu anh/chị đang tìm một nhân sự trẻ chủ động trong mảng Content, Video ngắn, Digital Marketing và có khả năng tự xây dựng website, hãy nhắn trực tiếp cho tôi qua các kênh bên dưới.
           </p>
         </div>
@@ -927,7 +932,7 @@
           <a href="tel:0328206839" class="p-4 rounded-xl bg-paper border border-line hover:border-cobalt transition-colors flex items-center gap-3.5">
             <i data-lucide="phone" class="w-4 h-4 text-cobalt shrink-0"></i>
             <div>
-              <div class="text-[11px] font-mono text-muted">Điện thoại / Zalo</div>
+              <div data-i18n="ct_phone_lbl" class="text-[11px] font-mono text-muted">Điện thoại / Zalo</div>
               <div class="font-semibold text-ink font-mono">0328206839</div>
             </div>
           </a>
@@ -941,7 +946,7 @@
           <div class="p-4 rounded-xl bg-paper border border-line flex items-center gap-3.5 sm:col-span-2 lg:col-span-1">
             <i data-lucide="map-pin" class="w-4 h-4 text-cobalt shrink-0"></i>
             <div>
-              <div class="text-[11px] font-mono text-muted">Khu vực</div>
+              <div data-i18n="ct_loc_lbl" class="text-[11px] font-mono text-muted">Khu vực</div>
               <div class="font-medium text-ink">Tân Phú, TP.HCM</div>
             </div>
           </div>
@@ -950,18 +955,18 @@
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a href="https://zalo.me/0328206839" target="_blank" rel="noopener noreferrer" class="ed-btn inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-ink hover:bg-cobalt text-white text-sm font-semibold">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>Nhắn Zalo ngay</span>
+            <span data-i18n="ct_btn_zalo">Nhắn Zalo ngay</span>
           </a>
           <a href="mailto:txt6485@gmail.com?subject=Liên hệ hợp tác cùng Lê Hoàng Vũ" class="ed-btn inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-sm font-semibold">
             <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>Gửi Email</span>
+            <span data-i18n="ct_btn_email">Gửi Email</span>
           </a>
           <button onclick="openCvModal()" class="ed-btn inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-subtle border border-line text-ink text-sm font-semibold cursor-pointer">
             <i data-lucide="eye" class="w-4 h-4 text-cobalt"></i>
-            <span>Xem CV trực tuyến</span>
+            <span data-i18n="ct_btn_cv">Xem CV trực tuyến</span>
           </button>
-          <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" class="ed-btn inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-cobalt hover:underline underline-offset-4">
-            <span>Tải PDF gốc</span>
+          <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" data-i18n="ct_btn_pdf" class="ed-btn inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-cobalt hover:underline underline-offset-4">
+            Tải PDF gốc
           </a>
         </div>
       </div>
@@ -972,7 +977,7 @@
   <!-- FOOTER -->
   <footer class="relative z-10 border-t border-line bg-surface py-8 text-xs text-muted">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="font-mono">Lê Hoàng Vũ &copy; 2026 · Đại học Văn Hiến</div>
+      <div data-i18n="footer_copy" class="font-mono">Lê Hoàng Vũ &copy; 2026 · Đại học Văn Hiến</div>
       <div class="flex flex-wrap items-center gap-4 font-mono">
         <a href="https://ocean-sea-studios.pages.dev/" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors">ocean-sea-studios.pages.dev</a>
         <a href="https://sharkstore.id.vn/" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors">sharkstore.id.vn</a>
@@ -1024,11 +1029,11 @@
         <div class="flex items-center gap-2">
           <a href="Le_Hoang_Vu_CV.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface border border-line text-ink text-xs font-semibold hover:bg-subtle">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>Mở PDF</span>
+            <span data-i18n="cv_open">Mở PDF</span>
           </a>
           <a href="Le_Hoang_Vu_CV.pdf" download="Le_Hoang_Vu_CV.pdf" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Tải về</span>
+            <span data-i18n="cv_dl">Tải về</span>
           </a>
           <button onclick="closeCvModal()" class="text-muted hover:text-ink p-1.5 rounded-lg hover:bg-subtle cursor-pointer" aria-label="Đóng">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -1086,11 +1091,11 @@
       <div class="flex sm:hidden items-center gap-3">
         <button onclick="stepLightboxVideo(-1)" class="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold flex items-center gap-1 border border-white/20">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          <span>Trước</span>
+          <span data-i18n="lb_prev">Trước</span>
         </button>
         <span id="lb-counter-mobile" class="text-xs font-mono text-white/75">01 / 05</span>
         <button onclick="stepLightboxVideo(1)" class="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold flex items-center gap-1 border border-white/20">
-          <span>Tiếp</span>
+          <span data-i18n="lb_next">Tiếp</span>
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1140,6 +1145,181 @@
       }
     });
 
+    // I18N (VI / EN)
+    const I18N_EN = {
+      skip: 'Skip to main content',
+      nav_about: 'Direction',
+      nav_exp: 'Experience',
+      nav_video: 'Video Ads',
+      nav_projects: 'Web Projects',
+      nav_skills: 'Skills',
+      btn_view_cv: 'View CV',
+      btn_contact: 'Contact',
+      btn_dl_cv: 'Download CV PDF',
+      mob_about: '01. Career Direction',
+      mob_exp: '02. Work Experience',
+      mob_video: '03. Video Ads Library (5 clips)',
+      mob_projects: '04. Live Web Projects',
+      mob_skills: '05. Skills & Certificates',
+      mob_contact: '06. Contact & Collaboration',
+      hero_status: 'Available for: Full-time · Part-time · Remote (HCMC & Online)',
+      hero_h1: 'Content thinking,<br><span class="italic text-cobalt">brand storytelling</span> &amp; web building.',
+      hero_p1: 'I am <strong class="text-ink font-semibold">Le Hoang Vu</strong>, a junior Marketing student at Van Hien University focused on <strong class="text-ink font-semibold">Digital Marketing</strong>.',
+      hero_p2: 'With hands-on experience in content creation, short-form video production, multi-channel communication, and web development, I combine creativity and technology to deliver practical business value.',
+      hero_cta_web: 'View Web Projects',
+      hero_cta_videos: 'Watch 5 ad videos',
+      portrait_sub: 'Digital Marketing & Content Creator · Tan Phu, HCMC',
+      portrait_btn: 'View profile',
+      stat_year_val: 'Year 3',
+      stat_year_lbl: 'Marketing VHU',
+      stat_gpa_lbl: 'Current GPA',
+      stat_exp_lbl: 'Industry work',
+      about_eyebrow: '01 · Career direction',
+      about_h2: 'Goals & competitive edge',
+      about_card_lbl: 'Career direction',
+      about_intro: 'I aim for a hybrid role connecting creativity, sales, and technology — while staying ready to own any specialized position independently:',
+      track_marketing: 'Plan, execute, and optimize multi-channel campaigns, aligning messaging with landing pages for real business impact.',
+      track_sales: 'Consult around real needs, communicate product value clearly, and nurture customers throughout the funnel to improve conversion.',
+      track_fe: 'Design and build lightweight, mobile-responsive websites and landing pages with strong user experience.',
+      track_content: 'Write AIDA-structured copy, script high-retention short videos, and adapt brand voice across industries.',
+      track_social: 'Manage TikTok and Facebook channels with consistent publishing, responsive engagement, and organic community growth.',
+      edu_lbl: 'Education & leadership',
+      edu_time: '2023 – present',
+      edu_title: 'Van Hien University (VHU)',
+      edu_desc: 'Junior in Marketing. Key coursework: Digital Communications, Brand Management, and Content Marketing.',
+      edu_club: '<strong class="text-ink font-semibold">President, Shindou Japanese Studies Club (2025 – 2026):</strong> led 50+ members and collaborators, guided Fanpage media, and organized cultural workshops.',
+      edge_lbl: 'Competitive edge: Marketer who builds web',
+      edge_1: 'Design and update landing pages and storefronts directly without waiting on IT.',
+      edge_2: 'Configure Meta Pixel, Conversions API, and GA4 cleanly at the code level.',
+      edge_3: 'Use SQL, Python, and AI tools to synthesize data and streamline workflows.',
+      exp_eyebrow: '02 · Work history',
+      exp_h2: 'Experience & independent projects',
+      exp_sub: 'Company · E-Commerce · Freelance',
+      exp1_p: 'Planned content calendars and produced regular Fanpage posts across consumer lines (fashion mystery bags, books, Pandu candy, cereals, B2B packaging, and household goods).',
+      exp1_li1: 'Scripted short-form videos (TikTok / Reels) focused on strong 3-second hooks and edited them in CapCut and Canva.',
+      exp1_li2: 'Applied AIDA copywriting structure and tailored tone of voice to each product category.',
+      exp1_li3: 'Tested multiple content angles to discover higher-performing organic formats.',
+      exp2_time: 'Independent project · 2026',
+      exp2_title: 'LITBOOK (Book E-Commerce)',
+      exp2_p: 'Built the full Facebook book-selling workflow from concepting, short-form video shooting/editing, and product copy to running conversion ad campaigns.',
+      exp2_li1: 'Scripted, filmed, and edited a video series introducing books for young readers interested in self-growth and AI.',
+      exp2_li2: 'Continuously refined ad messaging, audience targeting, and landing page experience to maintain steady results.',
+      exp3_time: 'Freelance · Past 2 years',
+      exp3_role: 'Interface design & tracking setup',
+      exp3_p: 'Built responsive e-commerce storefronts, digital product shops, and fast-loading landing pages focused on smooth checkout flows.',
+      exp3_li1: 'Designed and launched live websites including Ocean Sea Studios, Shark Store, Kho Si Bao Bi, and GFTN Landing Page.',
+      exp3_li2: 'Integrated conversion tracking via Facebook Pixel, Conversions API (CAPI), and Google Analytics 4.',
+      vid_eyebrow: '03 · Content library',
+      vid_h2: 'Short-form ad videos across niches',
+      vid_p: '5 real TikTok / Reels ads scripted, filmed on camera, and edited by me. Select any frame below to play immediately or switch to fullscreen theater mode.',
+      vid_btn_cinema: 'Fullscreen theater',
+      flt_all: 'All (5)',
+      flt_quanao: 'Fashion',
+      flt_anvat: 'Snacks',
+      flt_mypham: 'Skincare',
+      flt_giadung: 'Household',
+      flt_vanphongpham: 'Stationery',
+      sv_lbl_angle: 'Angle',
+      sv_lbl_format: 'Format',
+      sv_lbl_role: 'Role',
+      vid_btn_full: 'Fullscreen',
+      vid_btn_tiktok: 'Open TikTok',
+      vid_prev: 'Previous',
+      vid_next: 'Next',
+      proj_eyebrow: '04 · Live web products',
+      proj_h2: 'Web projects',
+      proj_p: 'Websites currently running online — open any card to inspect the live interface directly.',
+      proj_count: '4 live websites',
+      p1_tag: 'Project 01 · IT Outsourcing & AI',
+      p1_desc: 'Agency website in Ho Chi Minh City offering end-to-end digital product development: web, apps, 2D/3D games, Web3, AI Automation, and flexible on-demand developers.',
+      p2_tag: 'Project 02 · Digital Products',
+      p2_desc: 'Digital marketplace for licensed software and entertainment subscriptions (Spotify, YouTube Premium, Netflix 4K, Adobe, Canva, Discord Nitro, ChatGPT Plus, Super Grok) with clean categories, fast search, and 2-step support.',
+      p3_tag: 'Project 03 · B2B Commerce',
+      p3_desc: 'Wholesale industrial packaging website supporting product discovery and B2B lead capture. Hand-built responsive frontend deployed on Render with conversion event tracking.',
+      p4_tag: 'Project 04 · Landing Page',
+      p4_desc: 'Lightweight static landing page focused on clear layout and fast load speed across desktop and mobile, showcasing clean frontend execution and static deployment.',
+      btn_open_site: 'Open site',
+      sk_eyebrow: '05 · Capabilities & tools',
+      sk_h2: 'Skills & verified certificates',
+      sk1_p: 'Multi-channel content planning, short-video scripting, AIDA copywriting, and Fanpage management.',
+      sk2_t: 'Video editing & design',
+      sk2_p: 'TikTok / Reels production, fast-paced editing in CapCut, and visual assets in Canva.',
+      sk3_p: 'Website and landing page builds (HTML, CSS, JS), plus Meta Pixel, Conversions API, and GA4 setup.',
+      sk4_t: 'Data & AI workflow',
+      sk4_p: 'SQL querying, Python processing, and ChatGPT, Claude, and Antigravity workflows to speed up execution.',
+      tools_lbl: 'Daily toolkit',
+      hr_eyebrow: 'Verified online certificates',
+      hr_btn: 'Open HackerRank profile',
+      cert1_p: 'Completed algorithm and data structure challenges.',
+      cert2_p: 'Relational database querying and analytical optimization.',
+      cert3_p: 'Joins, subqueries, aggregations, and window functions.',
+      cert4_p: 'Programming fundamentals and data automation basics.',
+      cert_earned: 'Earned',
+      cert_verify: 'Verify',
+      ct_eyebrow: '06 · Contact & collaboration',
+      ct_h2: 'Ready to contribute Full-time, Part-time, or Remote.',
+      ct_p: 'If you are looking for a proactive marketer strong in Content, short-form video, Digital Marketing, and hands-on web building, reach out directly below.',
+      ct_phone_lbl: 'Phone / Zalo',
+      ct_loc_lbl: 'Location',
+      ct_btn_zalo: 'Message on Zalo',
+      ct_btn_email: 'Send Email',
+      ct_btn_cv: 'View CV online',
+      ct_btn_pdf: 'Download PDF',
+      footer_copy: 'Le Hoang Vu © 2026 · Van Hien University',
+      cv_open: 'Open PDF',
+      cv_dl: 'Download',
+      lb_prev: 'Prev',
+      lb_next: 'Next',
+    };
+
+    const VI_TEXT_CACHE = {};
+    const VI_HTML_CACHE = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      VI_TEXT_CACHE[el.dataset.i18n] = el.textContent;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      VI_HTML_CACHE[el.dataset.i18nHtml] = el.innerHTML;
+    });
+
+    let currentLang = 'vi';
+    function t(vi, en) { return currentLang === 'en' ? en : vi; }
+
+    function applyStaticLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'en'
+        ? 'Le Hoang Vu | Digital Marketing & Content Portfolio'
+        : 'Lê Hoàng Vũ | Digital Marketing & Content Portfolio';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        el.textContent = lang === 'en' ? (I18N_EN[key] ?? VI_TEXT_CACHE[key]) : VI_TEXT_CACHE[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        el.innerHTML = lang === 'en' ? (I18N_EN[key] ?? VI_HTML_CACHE[key]) : VI_HTML_CACHE[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        const active = btn.dataset.langBtn === lang;
+        btn.className = active
+          ? 'px-2 py-1 rounded-md bg-ink text-white cursor-pointer transition-colors'
+          : 'px-2 py-1 rounded-md text-body hover:text-ink cursor-pointer transition-colors';
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'vi';
+      try { localStorage.setItem('portfolio_lang', currentLang); } catch (e) {}
+      applyStaticLanguage(currentLang);
+      if (typeof updateLofiUI === 'function' && lofiAudio) updateLofiUI(!lofiAudio.paused);
+      if (typeof syncSpotlightMeta === 'function') syncSpotlightMeta(currentVideoIndex);
+      if (typeof renderVideoFilmstrip === 'function') renderVideoFilmstrip();
+      if (typeof updateSpotlightPlayUI === 'function' && spotlightVideo) updateSpotlightPlayUI(!spotlightVideo.paused);
+      const lb = document.getElementById('video-lightbox');
+      if (lb && !lb.classList.contains('hidden') && typeof syncLightboxVideo === 'function') {
+        syncLightboxVideo(currentVideoIndex);
+      }
+    }
+
     // Lofi Ambient Audio
     const lofiAudio = document.getElementById('lofi-audio');
     function updateLofiUI(playing) {
@@ -1154,7 +1334,7 @@
         pauseIcon?.classList.remove('hidden');
         liveDot?.classList.remove('bg-lineStrong');
         liveDot?.classList.add('bg-live', 'animate-pulse');
-        if (statusLabel) statusLabel.textContent = 'Đang phát';
+        if (statusLabel) statusLabel.textContent = t('Đang phát', 'Playing');
         soundwaves?.classList.add('wave-playing', 'opacity-100');
         soundwaves?.classList.remove('opacity-40');
       } else {
@@ -1162,7 +1342,7 @@
         pauseIcon?.classList.add('hidden');
         liveDot?.classList.add('bg-lineStrong');
         liveDot?.classList.remove('bg-live', 'animate-pulse');
-        if (statusLabel) statusLabel.textContent = 'Nhạc nền';
+        if (statusLabel) statusLabel.textContent = t('Nhạc nền', 'Ambient');
         soundwaves?.classList.remove('wave-playing', 'opacity-100');
         soundwaves?.classList.add('opacity-40');
       }
@@ -1231,7 +1411,15 @@
         format: 'TikTok & Reels · 9:16',
         role: 'Kịch bản, Quay & Dựng',
         desc: 'Video quảng cáo sản phẩm túi mù si thời trang theo concept mở hộp trực tiếp, tạo sự tò mò ngay từ những giây đầu và dẫn dắt người xem tự nhiên tới hành động mua hàng.',
-        tags: ['#xutuime', '#xetuimu', '#tuimu', '#thoitrang', '#shopxuhuong']
+        tags: ['#xutuime', '#xetuimu', '#tuimu', '#thoitrang', '#shopxuhuong'],
+        en: {
+          category: 'Fashion',
+          title: 'Mystery Thrift Fashion Bag',
+          shortTitle: 'Mystery fashion bag',
+          angle: 'Curiosity unboxing',
+          role: 'Script, Shoot & Edit',
+          desc: 'Short-form ad using a live unboxing concept to spark curiosity within the opening seconds and guide viewers naturally toward purchasing.'
+        }
       },
       {
         id: 'anvat',
@@ -1249,7 +1437,15 @@
         format: 'TikTok & Reels · 9:16',
         role: 'Kịch bản, Quay & Dựng',
         desc: 'Giới thiệu kẹo C hoa quả Pandu với 8 vị trái cây đa dạng, mở đầu bằng tình huống “đập tan cơn buồn ngủ” giúp tăng sự đồng cảm với học sinh, sinh viên và dân văn phòng.',
-        tags: ['#HongMat', '#Pandu', '#anvat', '#keochoaqua', '#shopxuhuong']
+        tags: ['#HongMat', '#Pandu', '#anvat', '#keochoaqua', '#shopxuhuong'],
+        en: {
+          category: 'Snacks',
+          title: 'Pandu 8-Flavor Fruit Vitamin C Candy',
+          shortTitle: 'Pandu fruit candy',
+          angle: 'Relatable moment',
+          role: 'Script, Shoot & Edit',
+          desc: 'Highlights 8 fruity flavors of Pandu candy, opening with a relatable afternoon-sleepiness hook that resonates with students and office workers.'
+        }
       },
       {
         id: 'mypham',
@@ -1267,7 +1463,15 @@
         format: 'TikTok & Reels · 9:16',
         role: 'Kịch bản, Quay & Dựng',
         desc: 'Trình bày rõ ràng công dụng cấp ẩm và cách dùng hằng ngày của gel dưỡng ẩm lô hội thảo dược Grenobil trong bối cảnh sáng sạch, tạo độ tin cậy cho sản phẩm chăm sóc da.',
-        tags: ['#mincollection', '#grenobil', '#gelduongam', '#lohoi', '#chamsocda']
+        tags: ['#mincollection', '#grenobil', '#gelduongam', '#lohoi', '#chamsocda'],
+        en: {
+          category: 'Skincare',
+          title: 'Herbal Aloe Vera Moisturizing Gel',
+          shortTitle: 'Aloe vera moisturizing gel',
+          angle: 'Benefit walkthrough',
+          role: 'Script, Shoot & Edit',
+          desc: 'Clearly presents daily hydration benefits and usage of Grenobil herbal aloe gel in a clean, bright setting to build skincare buyer trust.'
+        }
       },
       {
         id: 'giadung',
@@ -1285,7 +1489,15 @@
         format: 'TikTok & Reels · 9:16',
         role: 'Kịch bản, Quay & Dựng',
         desc: 'Đưa sản phẩm gia dụng từ thiên nhiên của Vina Mướp đến gần người tiêu dùng qua góc quay cận chất liệu xơ mướp thực tế, nhấn mạnh tính bền sạch và thân thiện môi trường.',
-        tags: ['#vinamuop', '#xomuop', '#thanthienmoitruong', '#miengruachenxomuop']
+        tags: ['#vinamuop', '#xomuop', '#thanthienmoitruong', '#miengruachenxomuop'],
+        en: {
+          category: 'Household',
+          title: 'Natural Loofah Dish Sponge',
+          shortTitle: 'Natural loofah sponge',
+          angle: 'Eco-friendly close-up',
+          role: 'Script, Shoot & Edit',
+          desc: 'Brings Vina Muop natural kitchenware closer to buyers with real texture close-ups highlighting durability, cleanliness, and sustainability.'
+        }
       },
       {
         id: 'vanphongpham',
@@ -1303,9 +1515,21 @@
         format: 'TikTok & Reels · 9:16',
         role: 'Kịch bản, Quay & Dựng',
         desc: 'Giới thiệu túi xoài màu PE phục vụ đóng gói và văn phòng phẩm, tập trung thể hiện trực quan độ dày dặn, chắc chắn khi đựng đồ nặng để thuyết phục khách sỉ và lẻ.',
-        tags: ['#sibaobiPLG', '#sanxuatbaobi', '#baobidonggoi', '#tuixoaimau']
+        tags: ['#sibaobiPLG', '#sanxuatbaobi', '#baobidonggoi', '#tuixoaimau'],
+        en: {
+          category: 'Stationery',
+          title: 'Heavy-Duty Colored PE Die-Cut Bags',
+          shortTitle: 'Colored PE bags PLG',
+          angle: 'Visual durability proof',
+          role: 'Script, Shoot & Edit',
+          desc: 'Demonstrates thickness and load strength of PLG colored PE bags for packaging and stationery use, appealing to both wholesale and retail buyers.'
+        }
       }
     ];
+
+    function videoField(v, key) {
+      return currentLang === 'en' && v.en && v.en[key] ? v.en[key] : v[key];
+    }
 
     let currentVideoIndex = 0;
     let activeVideoFilter = 'all';
@@ -1344,10 +1568,10 @@
                 </div>
                 <div class="absolute inset-x-0 bottom-0 p-2.5">
                   <div class="flex items-center gap-1 mb-1">
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold ${isActive ? 'bg-cobalt text-white' : 'bg-white/20 text-white backdrop-blur'}">${v.category}</span>
-                    ${isActive ? '<span class="text-[9px] font-mono text-white/90">• Đang xem</span>' : ''}
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold ${isActive ? 'bg-cobalt text-white' : 'bg-white/20 text-white backdrop-blur'}">${videoField(v, 'category')}</span>
+                    ${isActive ? `<span class="text-[9px] font-mono text-white/90">• ${t('Đang xem', 'Playing')}</span>` : ''}
                   </div>
-                  <div class="text-[11px] font-semibold text-white leading-snug line-clamp-2">${v.shortTitle}</div>
+                  <div class="text-[11px] font-semibold text-white leading-snug line-clamp-2">${videoField(v, 'shortTitle')}</div>
                 </div>
               </div>
             </div>
@@ -1369,13 +1593,13 @@
         centerBtn?.classList.add('opacity-0', 'pointer-events-none');
         ctrlPlay?.classList.add('hidden');
         ctrlPause?.classList.remove('hidden');
-        if (ctaLabel) ctaLabel.textContent = 'Tạm dừng';
+        if (ctaLabel) ctaLabel.textContent = t('Tạm dừng', 'Pause');
         if (ctaIcon) { ctaIcon.setAttribute('data-lucide', 'pause'); lucide.createIcons(); }
       } else {
         centerBtn?.classList.remove('opacity-0', 'pointer-events-none');
         ctrlPlay?.classList.remove('hidden');
         ctrlPause?.classList.add('hidden');
-        if (ctaLabel) ctaLabel.textContent = 'Phát video';
+        if (ctaLabel) ctaLabel.textContent = t('Phát video', 'Play video');
         if (ctaIcon) { ctaIcon.setAttribute('data-lucide', 'play'); lucide.createIcons(); }
       }
     }
@@ -1385,16 +1609,16 @@
       if (!v) return;
       document.getElementById('spotlight-timer').textContent = `0:00 / ${v.durationLabel}`;
       document.getElementById('spotlight-scrub').value = 0;
-      document.getElementById('sv-category-badge').textContent = v.category;
+      document.getElementById('sv-category-badge').textContent = videoField(v, 'category');
       document.getElementById('sv-duration-pill').textContent = `${v.durationLabel} · 9:16`;
       document.getElementById('sv-index-badge').textContent = `0${idx + 1} / 0${VIDEO_ADS_DATA.length}`;
-      document.getElementById('sv-title').textContent = v.title;
+      document.getElementById('sv-title').textContent = videoField(v, 'title');
       document.getElementById('sv-handle').textContent = `@${v.handle}`;
       document.getElementById('sv-brand').textContent = v.brand;
-      document.getElementById('sv-desc').textContent = v.desc;
-      document.getElementById('sv-angle').textContent = v.angle;
+      document.getElementById('sv-desc').textContent = videoField(v, 'desc');
+      document.getElementById('sv-angle').textContent = videoField(v, 'angle');
       document.getElementById('sv-format').textContent = v.format;
-      document.getElementById('sv-role').textContent = v.role;
+      document.getElementById('sv-role').textContent = videoField(v, 'role');
       document.getElementById('sv-tiktok-link').href = v.tiktokUrl;
       document.getElementById('sv-tags').innerHTML = v.tags
         .map(t => `<span class="px-2.5 py-0.5 rounded bg-subtle border border-line">${t}</span>`)
@@ -1496,8 +1720,8 @@
       if (!v || !lightboxVideo) return;
       lightboxVideo.src = v.src;
       lightboxVideo.poster = v.poster;
-      document.getElementById('lb-category').textContent = v.category;
-      document.getElementById('lb-title').textContent = v.title;
+      document.getElementById('lb-category').textContent = videoField(v, 'category');
+      document.getElementById('lb-title').textContent = videoField(v, 'title');
       document.getElementById('lb-handle').textContent = `@${v.handle} · ${v.brand}`;
       document.getElementById('lb-tiktok').href = v.tiktokUrl;
       const counter = document.getElementById('lb-counter-mobile');
@@ -1538,8 +1762,8 @@
       lightboxVideo?.play().catch(() => {});
     }
 
-    syncSpotlightMeta(0);
-    renderVideoFilmstrip();
+    const savedLang = (() => { try { return localStorage.getItem('portfolio_lang'); } catch (e) { return null; } })();
+    setLanguage(savedLang === 'en' ? 'en' : 'vi');
   </script>
 </body>
 </html>
