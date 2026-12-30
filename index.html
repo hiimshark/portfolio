@@ -1304,6 +1304,14 @@
           ? 'px-2 py-1 rounded-md bg-ink text-white cursor-pointer transition-colors'
           : 'px-2 py-1 rounded-md text-body hover:text-ink cursor-pointer transition-colors';
       });
+      const cvPdf = lang === 'en' ? 'Le_Hoang_Vu_CV_EN.pdf' : 'Le_Hoang_Vu_CV.pdf';
+      const cvImg = lang === 'en' ? 'cv_preview_en.png' : 'cv_preview.png';
+      document.querySelectorAll('a[href^="Le_Hoang_Vu_CV"]').forEach(a => {
+        a.href = cvPdf;
+        if (a.hasAttribute('download')) a.setAttribute('download', cvPdf);
+      });
+      const modalImg = document.querySelector('#cv-modal img');
+      if (modalImg) modalImg.src = cvImg;
     }
 
     function setLanguage(lang) {
